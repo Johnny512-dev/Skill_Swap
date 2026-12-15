@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x1=".1" x2="1" y1="0" y2="1">
+  <stop stop-color="#aecbff"/><stop offset=".31" stop-color="#e1eaff"/><stop offset=".58" stop-color="#ecdfff"/><stop offset="1" stop-color="#ffdbec"/>
+ </linearGradient>
+ <linearGradient id="wave" x1=".1" x2=".9" y1=".9" y2=".4">
+  <stop stop-color="#5caaff"/><stop offset=".3" stop-color="#b5cfff"/><stop offset=".66" stop-color="#b6adff"/><stop offset=".9" stop-color="#c696fa"/><stop offset="1" stop-color="#efc2f2"/>
+ </linearGradient>
+ <linearGradient id="shine" x1=".7" x2=".4" y1=".95" y2=".15">
+  <stop stop-color="#c5c0ff"/><stop offset=".48" stop-color="#f7ddff"/><stop offset=".73" stop-color="#ffffff" stop-opacity=".25"/><stop offset="1" stop-color="#ffffff" stop-opacity=".75"/>
+ </linearGradient>
+ <linearGradient id="azure" x1="0" x2=".7" y1=".6" y2=".3">
+  <stop stop-color="#bcfcff"/><stop offset=".35" stop-color="#72c3ff"/><stop offset=".8" stop-color="#8193fa"/><stop offset="1" stop-color="#c4a4ff" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="blur" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="60"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v1060H0z"/>
+<g filter="url(#blur)"><ellipse cx="580" cy="150" rx="370" ry="220" fill="#f4f8ff"/><ellipse cx="1390" cy="220" rx="320" ry="210" fill="#ffdeef"/><ellipse cx="1220" cy="-80" rx="300" ry="230" fill="#cdbeff"/></g>
+<path d="M-30 15Q200 50 390 443T980 800L-30 1100Z" fill="url(#shine)"/>
+<path d="M-30 190C400 340 480 1140 1150 612S1510 172 1700 73V1100H-30Z" fill="url(#wave)"/>
+<path d="M-40 330C370 410 590 1190 1230 580S1590 151 1710 50V1100H-40Z" fill="url(#shine)" opacity=".84" stroke="white" stroke-width="3"/>
+<path d="M-30 1030Q141 648 510 700T1080 677L660 1170H-30Z" fill="url(#azure)" opacity=".68"/>
+<path d="M-40 1030C520 265 810 1330 1660 550V1140H-40Z" fill="url(#shine)" opacity=".78"/>
+<path d="M-40 1170C570 351 940 1114 1650 689V1180Z" fill="url(#wave)" opacity=".75"/>
+</svg>
