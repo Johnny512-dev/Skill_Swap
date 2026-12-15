@@ -1,0 +1,25 @@
+{
+  "name": "skillswap-server",
+  "version": "1.0.0",
+  "description": "SkillSwap Backend REST API (Node.js, Express, Microsoft SQL Server)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "node database/setupDb.js",
+    "test": "node tests/integration.test.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "msnodesqlv8": "^4.4.0",
+    "mssql": "^11.0.1",
+    "skillswap": "file:.."
+  }
+}
