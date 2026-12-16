@@ -1,3 +1,10 @@
+import AIStudyPage from './pages/study/AIStudyPage';
+import WorkspacePage from './pages/study/WorkspacePage';
+import ResourcesPage from './pages/study/ResourcesPage';
+import FlashcardsPage from './pages/study/FlashcardsPage';
+import StudyPlannerPage from './pages/study/StudyPlannerPage';
+import SessionHubPage from './pages/meetings/SessionHubPage';
+import MeetingPage from './pages/meetings/MeetingPage';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
