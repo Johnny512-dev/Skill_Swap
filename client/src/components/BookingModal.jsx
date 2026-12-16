@@ -130,6 +130,7 @@ export default function BookingModal({
       return;
     }
 
+    if (submitting || !intervalsForDate.some(s => `${s.startTime}-${s.endTime}` === selectedInterval)) return;
     const [startTime, endTime] = selectedInterval.split('-');
     setSubmitting(true);
     try {
