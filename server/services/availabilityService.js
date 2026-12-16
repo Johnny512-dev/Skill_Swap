@@ -159,7 +159,7 @@ async function updateSlot(tutorId, availabilityId, { dayOfWeek, startTime, endTi
         FROM dbo.Bookings b WITH (UPDLOCK, HOLDLOCK)
         WHERE b.TutorID = @TutorID
           AND b.Status = N'Accepted'
-          AND b.BookingDate >= CAST(GETDATE() AS DATE)
+          AND b.BookingDate >= CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE)
           AND ((DATEPART(WEEKDAY, b.BookingDate) + @@DATEFIRST - 1) % 7) = @OldDayOfWeek
           AND NOT (
             @NewDayOfWeek = @OldDayOfWeek
