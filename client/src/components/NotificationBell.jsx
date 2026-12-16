@@ -8,6 +8,7 @@ export default function NotificationBell() {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const containerRef = useRef(null);
+  const sequence = useRef(0);
 
   const loadNotifications = async () => {
     try {
