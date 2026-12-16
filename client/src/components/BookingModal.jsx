@@ -48,9 +48,9 @@ export default function BookingModal({
       setLoadingDetails(true);
       tutorService
         .getTutorById(tutor.tutorId)
-        .then((res) => setTutorDetails(res.tutor))
-        .catch(() => setTutorDetails(tutor))
-        .finally(() => setLoadingDetails(false));
+        .then((res) => { if (active) setTutorDetails(res.tutor); })
+        .catch(() => { if (active) setTutorDetails(tutor); })
+        .finally(() => { if (active) setLoadingDetails(false); });
     } else {
       setTutorDetails(tutor);
     }
