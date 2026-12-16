@@ -62,6 +62,7 @@ export default function NotificationBell() {
       sequence.current++;
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
+      await loadNotifications();
     } catch {
       // ignore
     }
