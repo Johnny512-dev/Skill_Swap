@@ -246,6 +246,11 @@ export default function StudentOverviewPage() {
   const report = compareActivity(activity, period);
   return (
     <div className="overview">
+      <section className="workspace-welcome">
+        <div><span className="workspace-eyebrow">YOUR LEARNING SPACE</span><h2>Make today a learning day.</h2><p>Connect with peers, build your knowledge and keep your goals on track.</p><Link className="btn-primary" to="/dashboard/ai"><Sparkles size={17}/> Explore AI study coach <ArrowUpRight size={16}/></Link></div>
+        <div className="workspace-graphic" aria-hidden="true"><span>01</span><Layers size={56}/><span>LEARN / SHARE / GROW</span></div>
+      </section>
+      <section className="workspace-shortcuts" aria-label="Quick actions">{[[ListTodo,'Study planner','Plan your next step','planner'],[Layers,'Flashcards','Practice active recall','flashcards'],[Video,'Study sessions','Meet your peers','sessions']].map(([Icon,title,desc,path])=><Link key={path} to={'/dashboard/'+path} className="workspace-shortcut"><span className="shortcut-icon"><Icon size={20}/></span><span className="min-w-0"><strong>{title}</strong><small>{desc}</small></span><ChevronRight size={16}/></Link>)}</section>
       <div className="period-row">
         <h2>My progress</h2>
         <label className="picker period">
