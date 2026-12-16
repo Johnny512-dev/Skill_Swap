@@ -203,7 +203,7 @@ BEGIN TRY
     /* ========================================================================
        5. Seed Realistic Bookings (Aligned with Tutor Availability Weekdays!)
        ======================================================================== */
-    DECLARE @Today DATE = CAST(GETDATE() AS DATE);
+    DECLARE @Today DATE = CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE);
     DECLARE @TodayDow INT = (DATEPART(WEEKDAY, @Today) + @@DATEFIRST - 1) % 7;
 
     /* Helper offsets: Next occurrence (>= +2 days) and Past occurrence (<= -3 days) */
