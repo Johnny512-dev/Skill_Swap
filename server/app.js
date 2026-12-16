@@ -39,6 +39,10 @@ app.use(
     credentials: true
   })
 );
+const { rateLimit } = require('./middleware/rateLimit');
+app.use('/api', (_req,res,next)=>{res.set('Cache-Control','no-store');next();});
+app.use('/api', rateLimit({limit: 1200, windowMs: 60000}));
+app.use(['/api/auth/login','/api/auth/register'], rateLimit({limit: 30, windowMs: 60000}));
 app.use(express.json({ limit: '3mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
