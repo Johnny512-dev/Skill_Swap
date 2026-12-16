@@ -49,6 +49,7 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async ({ email, password, rememberMe = false }) => {
     const res = await authService.login({ email, password, rememberMe });
+    requestId.current++; setSessionError(false); setLoading(false);
     setStoredToken(res.token, rememberMe);
     setUser(res.user);
     return res.user;
