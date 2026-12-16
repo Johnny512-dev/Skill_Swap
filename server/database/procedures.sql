@@ -618,7 +618,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @Today DATE = CAST(GETDATE() AS DATE);
+    DECLARE @Today DATE = CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE);
 
     /* Result Set 1: KPI summary */
     SELECT
