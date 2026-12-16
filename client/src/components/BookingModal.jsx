@@ -229,7 +229,7 @@ export default function BookingModal({
             <input
               type="date"
               value={bookingDate}
-              min={new Date().toISOString().slice(0, 10)}
+              min={localDateKey()}
               onChange={(e) => setBookingDate(e.target.value)}
               className="input-field"
               required
