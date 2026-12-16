@@ -8,6 +8,7 @@ import {
   Bookmark,
   CalendarClock,
   CalendarDays,
+  Video,
   LayoutGrid,
   LogOut,
   Menu,
