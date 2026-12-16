@@ -234,7 +234,7 @@ BEGIN
     OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
 
     /* Result Set 1: Paged Tutors */
-    SELECT * FROM #PagedTutors;
+    SELECT * FROM #PagedTutors ORDER BY RowNum;
 
     /* Result Set 2: Offerings for those tutors */
     SELECT
