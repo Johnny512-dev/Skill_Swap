@@ -94,7 +94,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
     setPage(1);
   };
 
-  const hasActiveFilters = Boolean(search || subjectId || dayOfWeek !== '' || minRating || sortBy !== 'highest_rated');
+  const hasActiveFilters = Boolean(search || subjectId || dayOfWeek !== '' || minRating || sortBy !== 'smart_match');
 
   const containerClass = insideDashboard
     ? 'space-y-6'
