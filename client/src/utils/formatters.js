@@ -75,7 +75,8 @@ export function getUpcomingDatesForAvailability(availabilitySlots = [], daysAhea
   if (availableDays.size === 0) return [];
 
   const dates = [];
-  const today = new Date();
+  const now = new Date();
+  const today = new Date(now.getTime()+300*60000);
   for (let offset = 0; offset <= daysAhead; offset++) {
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
     const dow = d.getDay();
