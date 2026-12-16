@@ -51,6 +51,7 @@ export default function SettingsPage() {
         </p>
       </div>
 
+      <AppearanceSettings />
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Change Password */}
         <form onSubmit={handleChangePassword} className="card space-y-4 p-6 lg:col-span-2">
