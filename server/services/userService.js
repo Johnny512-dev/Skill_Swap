@@ -141,7 +141,7 @@ async function saveUploadedAvatar(userId, dataUrl) {
 
   const filename = `avatar-${userId}-${randomUUID()}.${ext}`;
   const filepath = path.join(UPLOADS_DIR, filename);
-  await fs.promises.writeFile(filepath, buffer);
+  await fs.promises.writeFile(filepath, buffer, {flag: 'wx'});
 
   const publicPath = `/uploads/${filename}`;
   const pool = await getPool();
