@@ -14,6 +14,7 @@ export default function NotificationBell() {
     const request = ++sequence.current;
     try {
       const res = await dashboardService.getNotifications();
+      if (request !== sequence.current) return;
       setNotifications(res.notifications || []);
       setUnreadCount(res.unreadCount || 0);
     } catch {
