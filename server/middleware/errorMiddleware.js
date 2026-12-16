@@ -71,6 +71,7 @@ function mapSqlError(err) {
  * Centralized Express error-handling middleware.
  */
 function errorHandler(err, req, res, _next) {
+  if (res.headersSent) return _next(err);
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       success: false,
