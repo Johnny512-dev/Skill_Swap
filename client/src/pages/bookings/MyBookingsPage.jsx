@@ -35,6 +35,7 @@ export default function MyBookingsPage() {
 
   const sequence = useRef(0);
   const loadBookings = useCallback(async () => {
+    const request = ++sequence.current;
     setLoading(true);
     try {
       const [myRes, incomingRes] = await Promise.all([
