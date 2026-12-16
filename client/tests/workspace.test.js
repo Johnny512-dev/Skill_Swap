@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {exportWorkspace,parseWorkspace,restoreWorkspace} from '../src/utils/workspaceBackup.js';import {buildQuiz} from '../src/utils/quiz.js';
+const cards=Array.from({length:4},(_,i)=>({id:`c${i}`,front:`Question ${i}`,back:`Answer ${i}`,subject:'SQL',due:0,level:0}));
+function storage(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};}
+test('backup round trip isolates accounts',()=>{const s=storage();s.setItem('skillswap:cards:1',JSON.stringify(cards));const backup=exportWorkspace(s,1);restoreWorkspace(s,2,parseWorkspace(JSON.stringify(backup)));assert.deepEqual(exportWorkspace(s,2).data.cards,cards);assert.deepEqual(exportWorkspace(s,3).data.cards,[]);});
+test('invalid backup rejected before writes',()=>{const s=storage();assert.throws(()=>restoreWorkspace(s,1,{cards:[{}],resources:[],planner:[]}));assert.equal(s.getItem('skillswap:cards:1'),null);});
+test('restore rolls back earlier writes on failure',()=>{const s=storage();s.setItem('skillswap:cards:1','[]');const original=s.setItem;let fail=true;s.setItem=(k,v)=>{if(k.includes('resources')&&fail){fail=false;throw Error('quota');}original(k,v);};assert.throws(()=>restoreWorkspace(s,1,{cards,resources:[],planner:[]}));assert.equal(s.getItem('skillswap:cards:1'),'[]');});
+test('quiz choices are unique and contain answer',()=>{const quiz=buildQuiz(cards,10,()=>.3);assert.equal(quiz.length,4);for(const q of quiz){assert.equal(new Set(q.choices).size,4);assert.ok(q.choices.includes(q.answer));}});
+test('quiz falls back to recall for insufficient distractors',()=>{assert.deepEqual(buildQuiz(cards.slice(0,2))[0].choices,[]);});
