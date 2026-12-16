@@ -90,7 +90,7 @@ export default function PublicLayout() {
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="rounded-lg p-2 text-[#64748B] hover:bg-slate-100 hover:text-[#111827] md:hidden"
+            className="rounded-lg p-2 text-[#64748B] hover:bg-slate-100 hover:text-[#111827] lg:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
