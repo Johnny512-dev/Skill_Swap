@@ -56,6 +56,7 @@ export default function MyBookingsPage() {
   latestLoader.current = loadBookings;
   useEffect(() => {
     loadBookings();
+    return () => { sequence.current++; };
   }, [loadBookings]);
 
   useEffect(() => {
