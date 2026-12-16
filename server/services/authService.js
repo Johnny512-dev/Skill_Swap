@@ -1,3 +1,4 @@
+const {validBcryptPassword}=require('./inputSafety');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { getPool, sql } = require('../config/db');
