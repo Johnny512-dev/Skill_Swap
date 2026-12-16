@@ -24,6 +24,8 @@ export default function NotificationBell() {
 
   useEffect(() => {
     loadNotifications();
+    const timer = setInterval(() => { if (!document.hidden) loadNotifications(); }, 30000);
+    return () => { clearInterval(timer); sequence.current++; };
   }, []);
 
   useEffect(() => {
