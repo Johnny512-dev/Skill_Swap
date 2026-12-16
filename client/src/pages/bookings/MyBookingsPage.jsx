@@ -463,7 +463,7 @@ export default function MyBookingsPage() {
         isOpen={Boolean(reviewBooking)}
         onClose={() => setReviewBooking(null)}
         booking={reviewBooking}
-        onSuccess={loadBookings}
+        onSuccess={() => latestLoader.current()}
       />
     </div>
   );
