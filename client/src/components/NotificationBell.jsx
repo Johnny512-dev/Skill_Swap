@@ -59,6 +59,7 @@ export default function NotificationBell() {
   const handleMarkAll = async () => {
     try {
       await dashboardService.markAllNotificationsRead();
+      sequence.current++;
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
     } catch {
