@@ -40,6 +40,7 @@ function signToken(user, rememberMe = false) {
 }
 
 async function registerStudent({ fullName, email, registrationNumber, password, department }) {
+  if(!validBcryptPassword(password))throw new AppError('Invalid password length.',400);
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
   const pool = await getPool();
 
