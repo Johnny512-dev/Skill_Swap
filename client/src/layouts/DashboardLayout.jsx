@@ -160,7 +160,7 @@ export default function DashboardLayout() {
               </>
             ) : (
               <Link to="/dashboard" className="portal-crumb">
-                <LayoutGrid size={17} /> Overview
+                <LayoutGrid size={17} /> Overview {current && <><span aria-hidden="true">/</span><span className="crumb-current">{current[1]}</span></>}
               </Link>
             )}
           </div>
