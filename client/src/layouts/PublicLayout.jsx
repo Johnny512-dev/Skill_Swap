@@ -1,3 +1,4 @@
+import AppearanceControl from '../components/Appearance';
 import { useState, useEffect } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { LogOut, Menu, X } from 'lucide-react';
