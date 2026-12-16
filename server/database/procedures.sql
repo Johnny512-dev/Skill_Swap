@@ -365,7 +365,7 @@ BEGIN
         IF EXISTS (
             SELECT 1
             FROM dbo.Bookings WITH (UPDLOCK, HOLDLOCK)
-            WHERE LearnerID = @LearnerID
+            WHERE (LearnerID = @LearnerID OR TutorID = @LearnerID)
               AND BookingDate = @BookingDate
               AND Status IN (N'Pending', N'Accepted')
               AND StartTime < @EndTime
