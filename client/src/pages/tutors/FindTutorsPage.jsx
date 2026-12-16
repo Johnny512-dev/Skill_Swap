@@ -106,7 +106,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#111827]">Find a Peer Tutor</h1>
           <p className="mt-1 text-sm text-[#64748B]">
-            Browse verified student tutors by subject, weekly availability, and peer ratings.
+            Browse student tutors by subject, weekly availability, and peer ratings.
           </p>
         </div>
         {!loading && (
