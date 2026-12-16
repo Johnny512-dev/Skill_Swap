@@ -1,0 +1,283 @@
+
+> skillswap@1.0.0 test:unit
+> node --test client/tests/*.test.js server/tests/meetingRooms.test.js server/tests/maintenance.test.js server/tests/inputSafety.test.js
+
+TAP version 13
+# Subtest: spaced repetition increases interval and caps mastery
+ok 1 - spaced repetition increases interval and caps mastery
+  ---
+  duration_ms: 1.268869
+  type: 'test'
+  ...
+# Subtest: again resets level and schedules short retry
+ok 2 - again resets level and schedules short retry
+  ---
+  duration_ms: 1.207928
+  type: 'test'
+  ...
+# Subtest: due queue excludes future and orders oldest first
+ok 3 - due queue excludes future and orders oldest first
+  ---
+  duration_ms: 2.968669
+  type: 'test'
+  ...
+# Subtest: storage rejects duplicates and malformed cards
+ok 4 - storage rejects duplicates and malformed cards
+  ---
+  duration_ms: 0.591605
+  type: 'test'
+  ...
+# Subtest: invalid grade rejected
+ok 5 - invalid grade rejected
+  ---
+  duration_ms: 0.289956
+  type: 'test'
+  ...
+# Subtest: month-to-date compares equal days where possible and clamps February
+ok 6 - month-to-date compares equal days where possible and clamps February
+  ---
+  duration_ms: 4.278338
+  type: 'test'
+  ...
+# Subtest: last month and rolling periods across New Year
+ok 7 - last month and rolling periods across New Year
+  ---
+  duration_ms: 0.535035
+  type: 'test'
+  ...
+# Subtest: both roles contribute time, only learner feedback counts towards tutor ratings
+ok 8 - both roles contribute time, only learner feedback counts towards tutor ratings
+  ---
+  duration_ms: 10.327822
+  type: 'test'
+  ...
+# Subtest: a review posted the next month counts by its own date
+ok 9 - a review posted the next month counts by its own date
+  ---
+  duration_ms: 0.829302
+  type: 'test'
+  ...
+# Subtest: empty history has no invented rating and zero hours
+ok 10 - empty history has no invented rating and zero hours
+  ---
+  duration_ms: 0.52214
+  type: 'test'
+  ...
+# Subtest: resource URL allows HTTP(S) only and rejects embedded credentials
+ok 11 - resource URL allows HTTP(S) only and rejects embedded credentials
+  ---
+  duration_ms: 0.9007
+  type: 'test'
+  ...
+# Subtest: resource storage filters unsafe and duplicate items
+ok 12 - resource storage filters unsafe and duplicate items
+  ---
+  duration_ms: 0.845246
+  type: 'test'
+  ...
+# Subtest: resource search matches all words case-insensitively
+ok 13 - resource search matches all words case-insensitively
+  ---
+  duration_ms: 0.255227
+  type: 'test'
+  ...
+# Subtest: local date key uses calendar date
+ok 14 - local date key uses calendar date
+  ---
+  duration_ms: 1.313724
+  type: 'test'
+  ...
+# Subtest: past days excluded
+ok 15 - past days excluded
+  ---
+  duration_ms: 1.27068
+  type: 'test'
+  ...
+# Subtest: past slots today excluded
+ok 16 - past slots today excluded
+  ---
+  duration_ms: 0.449848
+  type: 'test'
+  ...
+# Subtest: invalid intervals rejected
+ok 17 - invalid intervals rejected
+  ---
+  duration_ms: 0.28266
+  type: 'test'
+  ...
+# Subtest: short published windows supported
+ok 18 - short published windows supported
+  ---
+  duration_ms: 0.419767
+  type: 'test'
+  ...
+# Subtest: campus date crosses midnight independently of browser timezone
+ok 19 - campus date crosses midnight independently of browser timezone
+  ---
+  duration_ms: 0.160088
+  type: 'test'
+  ...
+# Subtest: upcoming sessions filter pending and expired, sort by start
+ok 20 - upcoming sessions filter pending and expired, sort by start
+  ---
+  duration_ms: 2.080243
+  type: 'test'
+  ...
+# Subtest: calendar export uses UTC appointment time and escapes user text
+ok 21 - calendar export uses UTC appointment time and escapes user text
+  ---
+  duration_ms: 1.280383
+  type: 'test'
+  ...
+# Subtest: urgent overdue task outranks distant high priority; completed last; input unchanged
+ok 22 - urgent overdue task outranks distant high priority; completed last; input unchanged
+  ---
+  duration_ms: 1.475612
+  type: 'test'
+  ...
+# Subtest: focus timer uses deadline not accumulated ticks
+ok 23 - focus timer uses deadline not accumulated ticks
+  ---
+  duration_ms: 0.155231
+  type: 'test'
+  ...
+# Subtest: corrupt storage does not crash planner
+ok 24 - corrupt storage does not crash planner
+  ---
+  duration_ms: 0.349846
+  type: 'test'
+  ...
+# Subtest: invalid dates, priorities and duplicate IDs are discarded
+ok 25 - invalid dates, priorities and duplicate IDs are discarded
+  ---
+  duration_ms: 0.509154
+  type: 'test'
+  ...
+# Subtest: backup round trip isolates accounts
+ok 26 - backup round trip isolates accounts
+  ---
+  duration_ms: 4.069008
+  type: 'test'
+  ...
+# Subtest: invalid backup rejected before writes
+ok 27 - invalid backup rejected before writes
+  ---
+  duration_ms: 1.000478
+  type: 'test'
+  ...
+# Subtest: restore rolls back earlier writes on failure
+ok 28 - restore rolls back earlier writes on failure
+  ---
+  duration_ms: 0.489928
+  type: 'test'
+  ...
+# Subtest: quiz choices are unique and contain answer
+ok 29 - quiz choices are unique and contain answer
+  ---
+  duration_ms: 0.854031
+  type: 'test'
+  ...
+# Subtest: quiz falls back to recall for insufficient distractors
+ok 30 - quiz falls back to recall for insufficient distractors
+  ---
+  duration_ms: 0.269743
+  type: 'test'
+  ...
+# Subtest: bcrypt byte limits include multibyte Unicode
+ok 31 - bcrypt byte limits include multibyte Unicode
+  ---
+  duration_ms: 0.91879
+  type: 'test'
+  ...
+# Subtest: avatar rejects mismatched and truncated signatures
+ok 32 - avatar rejects mismatched and truncated signatures
+  ---
+  duration_ms: 0.317521
+  type: 'test'
+  ...
+# Subtest: async middleware forwards synchronous errors
+ok 33 - async middleware forwards synchronous errors
+  ---
+  duration_ms: 0.258827
+  type: 'test'
+  ...
+# Subtest: whiteboard bounds and palette validated
+ok 34 - whiteboard bounds and palette validated
+  ---
+  duration_ms: 0.167012
+  type: 'test'
+  ...
+# Subtest: revocation is token-specific and expires
+ok 35 - revocation is token-specific and expires
+  ---
+  duration_ms: 2.064256
+  type: 'test'
+  ...
+# Subtest: rate limit is IP scoped and resets after window
+ok 36 - rate limit is IP scoped and resets after window
+  ---
+  duration_ms: 0.693805
+  type: 'test'
+  ...
+# Subtest: restart rotates epoch exactly once and preserves participants
+ok 37 - restart rotates epoch exactly once and preserves participants
+  ---
+  duration_ms: 2.486216
+  type: 'test'
+  ...
+# Subtest: room waits for a second participant, then exchanges signals without echo
+ok 38 - room waits for a second participant, then exchanges signals without echo
+  ---
+  duration_ms: 3.125313
+  type: 'test'
+  ...
+# Subtest: wrong token cannot poll or send; old epoch cannot signal
+ok 39 - wrong token cannot poll or send; old epoch cannot signal
+  ---
+  duration_ms: 1.187193
+  type: 'test'
+  ...
+# Subtest: leaving resets room and clears messages
+ok 40 - leaving resets room and clears messages
+  ---
+  duration_ms: 0.4233
+  type: 'test'
+  ...
+# Subtest: replacement tab invalidates old token
+ok 41 - replacement tab invalidates old token
+  ---
+  duration_ms: 0.473661
+  type: 'test'
+  ...
+# Subtest: acknowledged messages are reclaimed and sequence stays monotonic
+ok 42 - acknowledged messages are reclaimed and sequence stays monotonic
+  ---
+  duration_ms: 5.358422
+  type: 'test'
+  ...
+# Subtest: third participant and impossible current cursor rejected
+ok 43 - third participant and impossible current cursor rejected
+  ---
+  duration_ms: 0.275623
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 331.221857
+69 frontend files parsed; 0 syntax errors
+Server syntax: passed
+
+> skillswap@1.0.0 build
+> npm --prefix client run build
+
+
+> skillswap-client@1.0.0 build
+> vite build
+
+sh: 1: vite: not found
