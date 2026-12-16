@@ -64,7 +64,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
     } catch {
       if (request === sequence.current) { setTutors([]); setError('Could not load tutors. Check your connection and try again.'); }
     } finally {
-      setLoading(false);
+      if (request === sequence.current) setLoading(false);
     }
   }, [debouncedSearch, subjectId, dayOfWeek, minRating, sortBy, page]);
 
