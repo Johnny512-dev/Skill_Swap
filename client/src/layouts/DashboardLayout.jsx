@@ -33,6 +33,7 @@ const groups = [
       ['', 'Overview', LayoutGrid],
       ['tutors', 'Find tutors', Search],
       ['bookings', 'My bookings', CalendarDays],
+      ['sessions', 'Study sessions', Video],
       ['reviews', 'Reviews', Star]
     ]
   ],
