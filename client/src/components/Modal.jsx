@@ -2,6 +2,10 @@ import { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 
 export default function Modal({ isOpen, onClose, title, subtitle = '', children, maxWidth = 'max-w-lg' }) {
+  const titleId = useId();
+  const dialog = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e) => {
