@@ -74,7 +74,7 @@ export default function MyBookingsPage() {
     try {
       await actionFn(bookingId);
       toast.success(successMsg);
-      await loadBookings();
+      await latestLoader.current();
     } catch (err) {
       toast.error(getErrorMessage(err));
     } finally {
