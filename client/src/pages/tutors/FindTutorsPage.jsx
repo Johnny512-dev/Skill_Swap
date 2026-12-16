@@ -62,7 +62,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
       setTutors(res.tutors || []);
       setPagination(res.pagination || { page: 1, totalPages: 1, totalCount: 0 });
     } catch {
-      setTutors([]);
+      if (request === sequence.current) { setTutors([]); setError('Could not load tutors. Check your connection and try again.'); }
     } finally {
       setLoading(false);
     }
