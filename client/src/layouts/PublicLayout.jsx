@@ -98,7 +98,7 @@ export default function PublicLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-[#E2E8F0] bg-white px-4 py-4 md:hidden">
+          <div className="border-t border-[#E2E8F0] bg-white px-4 py-4 lg:hidden">
             <div className="flex flex-col gap-3">
               <Link to="/" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-[#111827]">
                 Home
