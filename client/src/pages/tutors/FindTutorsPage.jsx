@@ -30,6 +30,12 @@ export default function FindTutorsPage({ insideDashboard = false }) {
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, totalCount: 0 });
   const [loading, setLoading] = useState(true);
   const [selectedTutor, setSelectedTutor] = useState(null);
+  const [error, setError] = useState('');
+  const sequence = useRef(0);
+  const savedKey = `skillswap:saved:${user?.userId || 'guest'}`;
+  const [saved, setSaved] = useState([]);
+  useEffect(() => { try { const data = JSON.parse(localStorage.getItem(savedKey) || '[]'); setSaved(Array.isArray(data) ? data : []); } catch { setSaved([]); } }, [savedKey]);
+  const toggleSaved = tutor => { const next = saved.some(t => t.tutorId === tutor.tutorId) ? saved.filter(t => t.tutorId !== tutor.tutorId) : [...saved, { tutorId: tutor.tutorId, fullName: tutor.fullName }]; setSaved(next); try { localStorage.setItem(savedKey, JSON.stringify(next)); } catch {} };
 
   useEffect(() => {
     subjectService
