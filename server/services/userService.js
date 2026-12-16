@@ -161,6 +161,7 @@ async function saveUploadedAvatar(userId, dataUrl) {
 }
 
 async function changePassword(userId, { currentPassword, newPassword }) {
+  if (!validBcryptPassword(newPassword)) throw new AppError('Invalid new password length.', 400);
   const pool = await getPool();
 
   const res = await pool
