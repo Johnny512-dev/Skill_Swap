@@ -35,7 +35,7 @@ function signToken(user, rememberMe = false) {
       email: user.email
     },
     getJwtSecret(),
-    { expiresIn }
+    { expiresIn, jwtid: require('node:crypto').randomUUID() }
   );
 }
 
