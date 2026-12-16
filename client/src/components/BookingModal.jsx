@@ -68,7 +68,7 @@ export default function BookingModal({
   // Set default subject and date once details are ready
   useEffect(() => {
     if (!isOpen) return;
-    if (preselectedSubjectId) {
+    if (preselectedSubjectId && offerings.some(o => String(o.subjectId) === String(preselectedSubjectId))) {
       setSubjectId(String(preselectedSubjectId));
     } else if (offerings.length > 0) {
       setSubjectId(String(offerings[0].subjectId));
