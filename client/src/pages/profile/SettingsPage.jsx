@@ -1,3 +1,4 @@
+import { AppearanceSettings } from '../../components/Appearance';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Eye, EyeOff, KeyRound, Shield } from 'lucide-react';
