@@ -12,7 +12,7 @@ import {
   formatTime12h,
   getErrorMessage,
   getUpcomingDatesForAvailability,
-  getWeekdayName
+  getWeekdayName, localDateKey
 } from '../utils/formatters';
 
 export default function BookingModal({
