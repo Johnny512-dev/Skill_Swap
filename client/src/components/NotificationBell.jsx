@@ -74,7 +74,7 @@ export default function NotificationBell() {
         type="button"
         onClick={handleToggle}
         className="notice-trigger relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:bg-slate-50 hover:text-[#111827]"
-        aria-label="Notifications"
+        aria-label={`Notifications, ${unreadCount} unread`} aria-expanded={open}
       >
         <Bell className="h-4.5 w-4.5" />
         {unreadCount > 0 && (
