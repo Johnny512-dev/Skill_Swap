@@ -1,3 +1,5 @@
+> Version 5 maintenance release: see V5_RELEASE.md for current setup, timezone, ICE settings and limitations. Older instructions below may be superseded.
+
 # SkillSwap — Student-to-Student Tutoring Platform
 
 SkillSwap is a full-stack university peer tutoring web application built with **React (JavaScript + Vite + Tailwind CSS)**, **Node.js + Express**, and **Microsoft SQL Server (`SkillSwapDB`)**.
