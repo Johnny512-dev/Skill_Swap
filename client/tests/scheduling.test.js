@@ -1,0 +1,10 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildBookableIntervals, localDateKey } from '../src/utils/formatters.js';
+const now = new Date('2026-12-16T10:30:00+05:00');
+test('local date key uses calendar date',()=>assert.equal(localDateKey(now),'2026-12-16'));
+test('past days excluded',()=>assert.deepEqual(buildBookableIntervals('12:00','13:00','2026-12-15',now),[]));
+test('past slots today excluded',()=>assert.deepEqual(buildBookableIntervals('10:00','13:00','2026-12-16',now),[{startTime:'11:00',endTime:'12:00'},{startTime:'12:00',endTime:'13:00'}]));
+test('invalid intervals rejected',()=>{for(const a of [['99:00','10:00'],['10:00','09:00'],[null,'10:00']])assert.deepEqual(buildBookableIntervals(...a),[])});
+test('short published windows supported',()=>assert.deepEqual(buildBookableIntervals('12:00','12:30','2026-12-16',now),[{startTime:'12:00',endTime:'12:30'}]));
+test('campus date crosses midnight independently of browser timezone',()=>{assert.equal(localDateKey(new Date('2026-12-15T19:30:00Z')),'2026-12-16');});
