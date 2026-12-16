@@ -227,7 +227,7 @@ BEGIN
         SubjectCount,
         AvailabilityCount,
         LatestOfferingAt,
-        TotalCount
+        TotalCount, RowNum
     INTO #PagedTutors
     FROM OrderedTutors
     ORDER BY RowNum
