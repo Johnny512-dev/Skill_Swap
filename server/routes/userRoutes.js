@@ -50,8 +50,8 @@ router.put(
   [
     body('currentPassword').notEmpty().withMessage('Current password is required.'),
     body('newPassword')
-      .isLength({ min: 6, max: 128 })
-      .withMessage('New password must be at least 6 characters long.'),
+      .custom(validBcryptPassword)
+      .withMessage('New password must contain at least 6 characters, no null bytes, and at most 72 UTF-8 bytes.'),
     body('confirmPassword')
       .notEmpty()
       .withMessage('Please confirm your new password.')
