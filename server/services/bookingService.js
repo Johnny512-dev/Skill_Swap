@@ -69,6 +69,7 @@ async function expirePending(pool, userId) {
 
 async function getMyBookings(learnerId, status = null) {
   const pool = await getPool();
+  await expirePending(pool, learnerId);
   const request = pool.request().input('LearnerID', sql.Int, learnerId);
 
   let query = `
