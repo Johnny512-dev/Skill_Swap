@@ -1,5 +1,5 @@
 const express = require('express');
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
 const tutorController = require('../controllers/tutorController');
 const { authenticate, requireRole } = require('../middleware/authMiddleware');
 const { handleValidation } = require('../middleware/validateMiddleware');
