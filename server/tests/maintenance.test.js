@@ -1,0 +1,7 @@
+const test=require('node:test'), assert=require('node:assert/strict');
+const {revoke,isRevoked}=require('../services/sessionSecurity');
+const {rateLimit}=require('../middleware/rateLimit');
+const rooms=require('../services/meetingRooms');
+test('revocation is token-specific and expires',()=>{revoke('token-a',10,0);assert.equal(isRevoked('token-a',9999),true);assert.equal(isRevoked('token-b',9999),false);assert.equal(isRevoked('token-a',10000),false);});
+test('rate limit is IP scoped and resets after window',()=>{let time=0;const limit=rateLimit({limit:2,windowMs:1000,now:()=>time});function call(ip){let code=200;const res={set(){},status(n){code=n;return this;},json(){}};limit({ip},res,()=>{});return code;}assert.equal(call('a'),200);assert.equal(call('a'),200);assert.equal(call('a'),429);assert.equal(call('b'),200);time=1000;assert.equal(call('a'),200);});
+test('restart rotates epoch exactly once and preserves participants',()=>{rooms.join(700,1,'a');const b=rooms.join(700,2,'b');rooms.send(700,1,'a',b.epoch,'chat',{text:'old'});const next=rooms.restart(700,1,'a',b.epoch);assert.notEqual(next.epoch,b.epoch);assert.equal(rooms.restart(700,1,'a',b.epoch).epoch,next.epoch);const data=rooms.poll(700,2,'b',b.epoch,0);assert.equal(data.ready,true);assert.equal(data.messages.length,0);assert.throws(()=>rooms.restart(700,2,'wrong',next.epoch));rooms.leave(700,1,'a');rooms.leave(700,2,'b');});
