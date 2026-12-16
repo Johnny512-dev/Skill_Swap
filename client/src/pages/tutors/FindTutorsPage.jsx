@@ -58,6 +58,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
         page,
         pageSize: 9
       });
+      if (request !== sequence.current) return;
       setTutors(res.tutors || []);
       setPagination(res.pagination || { page: 1, totalPages: 1, totalCount: 0 });
     } catch {
