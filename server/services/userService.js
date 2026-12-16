@@ -144,6 +144,7 @@ async function saveUploadedAvatar(userId, dataUrl) {
   await fs.promises.writeFile(filepath, buffer, {flag: 'wx'});
 
   const publicPath = `/uploads/${filename}`;
+  try {
   const pool = await getPool();
   await pool
     .request()
