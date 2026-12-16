@@ -78,12 +78,12 @@ export function getUpcomingDatesForAvailability(availabilitySlots = [], daysAhea
   const now = new Date();
   const today = new Date(now.getTime()+300*60000);
   for (let offset = 0; offset <= daysAhead; offset++) {
-    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
-    const dow = d.getDay();
-    if (availableDays.has(dow)) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
+    const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + offset));
+    const dow = d.getUTCDay();
+    if (availableDays.has(dow) && availabilitySlots.some(s => Number(s.dayOfWeek) === dow && buildBookableIntervals(s.startTime, s.endTime, d.toISOString().slice(0,10), now).length)) {
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
       const iso = `${y}-${m}-${day}`;
       dates.push({
         date: iso,
