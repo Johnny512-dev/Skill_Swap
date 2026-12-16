@@ -3,6 +3,9 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
+  ListTodo,
+  Layers,
+  Bookmark,
   CalendarClock,
   CalendarDays,
   LayoutGrid,
