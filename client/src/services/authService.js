@@ -9,6 +9,7 @@ export const authService = {
     const { data } = await api.post('/auth/login', payload);
     return data;
   },
+  async logout(token) { return api.post('/auth/logout', {}, { headers: { Authorization: `Bearer ${token}` } }); },
   async getMe() {
     const { data } = await api.get('/auth/me');
     return data;
