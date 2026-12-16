@@ -79,6 +79,7 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       loading,
+      sessionError,
       isAuthenticated: Boolean(user),
       isAdmin: user?.role === 'Admin',
       isStudent: user?.role === 'Student',
