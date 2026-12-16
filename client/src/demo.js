@@ -214,7 +214,7 @@ function respond(url, method, params, body) {
   if (url === '/tutors') {
     const result = tutors.filter(
       (t) =>
-        (!params.subjectId || t.tutorId === Number(params.subjectId) + 1) &&
+        (!params.subjectId || t.offerings.some(o => o.subjectId === Number(params.subjectId))) &&
         (!params.dayOfWeek ||
           t.availability.some((a) => a.dayOfWeek === Number(params.dayOfWeek))) &&
         (!params.minRating || t.averageRating >= Number(params.minRating)) &&
