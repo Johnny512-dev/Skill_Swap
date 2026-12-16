@@ -41,7 +41,9 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       const requestUrl = error.config?.url || '';
-      if (!requestUrl.includes('/auth/login') && !requestUrl.includes('/auth/register')) {
+      const sent = error.config?.headers?.Authorization;
+      const current = getStoredToken();
+      if (current && sent === `Bearer ${current}` && !requestUrl.includes('/auth/login') && !requestUrl.includes('/auth/register')) {
         clearStoredToken();
         window.dispatchEvent(new CustomEvent('skillswap:unauthorized'));
       }
