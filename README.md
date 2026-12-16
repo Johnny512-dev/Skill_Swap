@@ -224,3 +224,24 @@ npm run build
 
 See [`docs/DATABASE_DESIGN.md`](docs/DATABASE_DESIGN.md) for the complete entity-relationship diagram, normalization notes, and SQL Server object reference.
 # Skill_Swap
+
+## Live sessions upgrade
+
+See [LIVE_SESSIONS.md](LIVE_SESSIONS.md) for the video call setup, new features and verification checklist.
+
+## Version 4
+See [V4_RELEASE.md](V4_RELEASE.md) for changes, test command and limitations.
+
+## Version 6 learning workspace
+
+See [V6_RELEASE.md](V6_RELEASE.md) for new flashcards, resource library, navigation, reliability changes and verification instructions. Run `npm run test:unit` for the dependency-free regression suite.
+
+## Version 7
+See [V7_RELEASE.md](V7_RELEASE.md) for the learning toolkit, collaborative whiteboard, backup and deployment guide. Run `npm run test:unit` for the regression suite.
+
+## AI Study Coach (v8)
+See [V8_RELEASE.md](V8_RELEASE.md) for configuration, privacy and verification.
+
+## Version 10 appearance
+
+Choose Light, Dark or System using the header theme control or Settings → Appearance. See [V10_RELEASE.md](V10_RELEASE.md) for configuration and validation details.
