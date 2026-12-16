@@ -211,7 +211,7 @@ BEGIN
                     CASE WHEN @SortBy = N'most_reviewed' THEN AverageRating END DESC,
                     CASE WHEN @SortBy = N'recently_added' THEN LatestOfferingAt END DESC,
                     AverageRating DESC,
-                    FullName ASC
+                    FullName ASC, TutorID ASC
             ) AS RowNum
         FROM TutorBase
     )
