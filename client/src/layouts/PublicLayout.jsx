@@ -55,7 +55,7 @@ export default function PublicLayout() {
             </a>
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             {isAuthenticated ? (
               <>
                 <Link to={dashboardPath} className="btn-primary py-2">
