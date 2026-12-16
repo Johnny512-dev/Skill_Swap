@@ -22,7 +22,7 @@ export function formatBookingDate(dateStr) {
   const clean = String(dateStr).slice(0, 10);
   const [y, m, d] = clean.split('-').map(Number);
   if (!y || !m || !d) return dateStr;
-  const localDate = new Date(y, m - 1, d);
+  const localDate = new Date(Date.UTC(y, m - 1, d));
   return localDate.toLocaleDateString('en-US', {
     weekday: 'short',
     month: 'short',
