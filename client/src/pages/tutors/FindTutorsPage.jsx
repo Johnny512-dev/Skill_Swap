@@ -90,7 +90,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
     setSubjectId('');
     setDayOfWeek('');
     setMinRating('');
-    setSortBy('highest_rated');
+    setSortBy('smart_match');
     setPage(1);
   };
 
