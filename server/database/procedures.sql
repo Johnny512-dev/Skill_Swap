@@ -294,8 +294,8 @@ BEGIN
 
     DECLARE @StartTime TIME(0) = TRY_CAST(@StartTimeStr AS TIME(0));
     DECLARE @EndTime   TIME(0) = TRY_CAST(@EndTimeStr AS TIME(0));
-    DECLARE @Today     DATE    = CAST(GETDATE() AS DATE);
-    DECLARE @NowTime   TIME(0) = CAST(GETDATE() AS TIME(0));
+    DECLARE @Today     DATE    = CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE);
+    DECLARE @NowTime   TIME(0) = CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS TIME(0));
     DECLARE @DayOfWeek TINYINT;
     DECLARE @NewBookingID INT;
     DECLARE @LearnerName NVARCHAR(150);
