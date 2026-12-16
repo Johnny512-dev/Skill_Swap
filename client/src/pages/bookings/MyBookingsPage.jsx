@@ -183,7 +183,8 @@ export default function MyBookingsPage() {
                             <StatusBadge status={b.status} />
                           </td>
                           <td className="px-5 py-4">
-                            <div className="flex items-center justify-end gap-2">
+                            <div className="flex flex-wrap items-center justify-end gap-2">
+                              <SessionActions booking={b} />
                               <button
                                 type="button"
                                 onClick={() => setDetailBooking({ ...b, viewerRole: 'Learner' })}
