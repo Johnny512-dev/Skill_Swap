@@ -30,7 +30,7 @@ export function AuthProvider({ children }) {
         else setSessionError(true);
       }
     } finally {
-      setLoading(false);
+      if (requestId.current === id) setLoading(false);
     }
   }, []);
 
