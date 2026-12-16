@@ -57,6 +57,16 @@ async function createBooking(learnerId, { tutorId, subjectId, bookingDate, start
   return mapBookingRow(result.recordset[0]);
 }
 
+// Expired pending requests are cancelled lazily, without changing accepted session history.
+async function expirePending(pool, userId) {
+  await pool.request().input('UserID',sql.Int,userId).query(`
+    UPDATE dbo.Bookings SET Status=N'Cancelled', UpdatedAt=SYSUTCDATETIME()
+    WHERE Status=N'Pending' AND (LearnerID=@UserID OR TutorID=@UserID)
+      AND (BookingDate < CAST(DATEADD(minute,300,SYSUTCDATETIME()) AS date)
+        OR (BookingDate = CAST(DATEADD(minute,300,SYSUTCDATETIME()) AS date)
+          AND StartTime <= CAST(DATEADD(minute,300,SYSUTCDATETIME()) AS time(0))))`);
+}
+
 async function getMyBookings(learnerId, status = null) {
   const pool = await getPool();
   const request = pool.request().input('LearnerID', sql.Int, learnerId);
