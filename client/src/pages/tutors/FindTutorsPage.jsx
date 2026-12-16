@@ -117,6 +117,11 @@ export default function FindTutorsPage({ insideDashboard = false }) {
         )}
       </div>
 
+      <section className="smart-banner">
+        <div><span className="smart-eyebrow">DISCOVER YOUR STUDY PARTNER</span><h2>Learn better, together.</h2><p>Smart match prioritizes published availability and review confidence. Pick your subject and preferred day for a more relevant shortlist.</p></div>
+        <button type="button" className="btn-secondary" onClick={() => { setSortBy('smart_match'); setDayOfWeek(String(new Date(Date.now()+300*60000).getUTCDay())); setPage(1); }}>Find tutors with today’s schedule</button>
+      </section>
+      {saved.length > 0 && <section className="card p-4"><h2 className="font-semibold mb-2">Saved tutors ({saved.length})</h2><div className="flex flex-wrap gap-2">{saved.map(t => <span key={t.tutorId} className="smart-chip"><Link to={`/tutors/${t.tutorId}`}>{t.fullName}</Link> <button type="button" aria-label={`Remove ${t.fullName} from saved tutors`} onClick={() => toggleSaved(t)}>×</button></span>)}</div></section>}
       {/* Search & Filters Card */}
       <div className="card p-4 sm:p-5">
         <div className="tutor-filters grid gap-3.5">
