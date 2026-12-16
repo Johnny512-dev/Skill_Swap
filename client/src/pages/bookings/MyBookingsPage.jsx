@@ -64,7 +64,8 @@ export default function MyBookingsPage() {
     if (loading || !id) return;
     const booking = [...learnerBookings, ...tutorBookings].find(b => Number(b.bookingId) === id);
     if (booking) setDetailBooking({ ...booking, viewerRole: tutorBookings.includes(booking) ? 'Tutor' : 'Learner' });
-    setParams({}, { replace: true });
+    const next = new URLSearchParams(params); next.delete('booking');
+    setParams(next, { replace: true });
   }, [loading, learnerBookings, tutorBookings, params, setParams]);
 
   const handleAction = async (bookingId, actionFn, successMsg, confirmMsg = null) => {
