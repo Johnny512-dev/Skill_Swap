@@ -48,7 +48,7 @@ export default function MyBookingsPage() {
     } catch (err) {
       if (request === sequence.current) toast.error(getErrorMessage(err));
     } finally {
-      setLoading(false);
+      if (request === sequence.current) setLoading(false);
     }
   }, [statusFilter]);
 
