@@ -70,6 +70,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
 
   useEffect(() => {
     fetchTutors();
+    return () => { sequence.current++; };
   }, [fetchTutors]);
 
   // Keep URL query params cleanly synced for bookmarking / sharing
