@@ -24,7 +24,7 @@ export function formatBookingDate(dateStr) {
   if (!y || !m || !d) return dateStr;
   const localDate = new Date(Date.UTC(y, m - 1, d));
   return localDate.toLocaleDateString('en-US', {
-    weekday: 'short',
+    timeZone: 'UTC', weekday: 'short',
     month: 'short',
     day: 'numeric',
     year: 'numeric'
