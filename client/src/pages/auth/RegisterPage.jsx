@@ -45,8 +45,8 @@ export default function RegisterPage() {
       setError('Student registration number is required.');
       return;
     }
-    if (form.password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+    if (form.password.length < 6 || new TextEncoder().encode(form.password).length > 72 || form.password.includes('\0')) {
+      setError('Password must be 6 or more characters and at most 72 UTF-8 bytes, without null bytes.');
       return;
     }
     if (form.password !== form.confirmPassword) {
