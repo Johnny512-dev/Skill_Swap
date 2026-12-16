@@ -9,7 +9,7 @@ import {
   CalendarPlus,
   MessageSquareText,
   Inbox,
-  PenLine
+  PenLine, Sparkles, Layers, ListTodo, Video
 } from 'lucide-react';
 import { bookingService } from '../../services/bookingService';
 import { DashboardSkeleton } from '../../components/LoadingSkeleton';
