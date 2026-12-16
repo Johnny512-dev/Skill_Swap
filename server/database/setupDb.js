@@ -43,6 +43,10 @@ async function main() {
     }
     if (process.env.NODE_ENV === 'production' && !process.argv.includes('--no-seed')) throw new Error('Production setup requires --no-seed to avoid known demo passwords.');
     // Run schema.sql starting from master (it creates SkillSwapDB if missing and switches to it)
+    if (!process.argv.includes('--reset')) {
+      const existing = await masterPool.request().query("SELECT DB_ID(N'SkillSwapDB') AS id");
+      if (existing.recordset[0].id != null) throw new Error('Database already exists. Back it up first; use --reset only to intentionally erase it. For upgrades run procedures.sql in the existing database.');
+    }
     await runScript(masterPool, 'schema.sql');
     await masterPool.close();
     masterPool = null;
