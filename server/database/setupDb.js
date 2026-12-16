@@ -31,6 +31,7 @@ async function main() {
   let dbPool = null;
 
   try {
+    if ((process.env.DB_DATABASE || 'SkillSwapDB') !== 'SkillSwapDB') throw new Error('Database scripts target SkillSwapDB. Set DB_DATABASE=SkillSwapDB before setup; custom databases require manually adapted scripts.');
     console.log('Connecting to SQL Server master database...');
     masterPool = await createPoolForDatabase('master');
 
