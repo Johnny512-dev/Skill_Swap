@@ -1,3 +1,4 @@
+import AppearanceControl from '../components/Appearance';
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
