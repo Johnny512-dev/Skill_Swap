@@ -33,7 +33,7 @@ export default function Modal({ isOpen, onClose, title, subtitle = '', children,
       onClick={onClose}
 
     >
-      <div
+      <div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId}
         className={`w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-elevated`}
         onClick={(e) => e.stopPropagation()}
       >
