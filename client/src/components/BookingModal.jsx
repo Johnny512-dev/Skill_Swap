@@ -15,6 +15,8 @@ import {
   getWeekdayName, localDateKey
 } from '../utils/formatters';
 
+const EMPTY = [];
+
 export default function BookingModal({
   isOpen,
   onClose,
