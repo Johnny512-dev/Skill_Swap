@@ -8,6 +8,10 @@ export default function Modal({ isOpen, onClose, title, subtitle = '', children,
   closeRef.current = onClose;
   useEffect(() => {
     if (!isOpen) return;
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    (dialog.current?.querySelector('[data-initial-focus]') || dialog.current)?.focus();
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose?.();
     };
