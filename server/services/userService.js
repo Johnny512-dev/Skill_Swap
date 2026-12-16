@@ -139,7 +139,7 @@ async function saveUploadedAvatar(userId, dataUrl) {
     fs.mkdirSync(UPLOADS_DIR, { recursive: true });
   }
 
-  const filename = `avatar-${userId}-${Date.now()}.${ext}`;
+  const filename = `avatar-${userId}-${randomUUID()}.${ext}`;
   const filepath = path.join(UPLOADS_DIR, filename);
   await fs.promises.writeFile(filepath, buffer);
 
