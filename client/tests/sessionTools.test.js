@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {upcomingSessions,calendarFile} from '../src/utils/sessionTools.js';
+const b={bookingId:12,bookingDate:'2027-01-02',startTime:'10:00',endTime:'11:00',status:'Accepted',subjectName:'Math, logic; proofs\nNext'};
+test('upcoming sessions filter pending and expired, sort by start',()=>{assert.deepEqual(upcomingSessions([{...b,bookingId:3,startTime:'10:30'},b,{...b,status:'Pending'},{...b,bookingDate:'2027-01-01'}],new Date('2027-01-02T09:00:00+05:00')).map(x=>x.bookingId),[12,3]);});
+test('calendar export uses UTC appointment time and escapes user text',()=>{const text=calendarFile(b,new Date('2027-01-01T00:00:00Z'));assert.match(text,/DTSTART:20270102T050000Z/);assert.match(text,/DTSTAMP:20270101T000000Z/);assert.ok(text.includes('Math\\, logic\\; proofs\\nNext'));});
