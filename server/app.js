@@ -66,7 +66,7 @@ app.get('/api/health', async (_req, res) => {
       success: false,
       status: 'unhealthy',
       database: 'disconnected',
-      message: err.message
+      message: 'Database unavailable.'
     });
   }
 });
