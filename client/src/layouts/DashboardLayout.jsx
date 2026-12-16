@@ -17,7 +17,7 @@ import {
   Star,
   UserRound,
   X,
-  Plus
+  Plus, Sparkles
 } from 'lucide-react';
 import Logo from '../components/Logo';
 import Avatar from '../components/Avatar';
