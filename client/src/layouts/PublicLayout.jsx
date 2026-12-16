@@ -86,6 +86,7 @@ export default function PublicLayout() {
             )}
           </div>
 
+          <AppearanceControl />
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
