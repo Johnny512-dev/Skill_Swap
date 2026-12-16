@@ -13,7 +13,7 @@ export default function Logo({ to = '/', size = 'md', darkText = true }) {
         <path d="M38 22a14 14 0 0 1-14 14h-7v3L1 29l16-10v5h9c5 0 9-2 12-5Z" fill="#818aff" />
       </svg>
       <span>
-        Skill<span style={{ color: '#574dec' }}>Swap</span>
+        Skill<span style={{ color: 'var(--accent)' }}>Swap</span>
       </span>
     </Link>
   );
