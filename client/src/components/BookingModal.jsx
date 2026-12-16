@@ -38,6 +38,9 @@ export default function BookingModal({
 
   useEffect(() => {
     if (!isOpen || !tutor) return;
+    let active = true;
+    setTutorDetails(tutor);
+    setLoadingDetails(false);
     setMessage('');
 
     const needsFetch = !tutor.offerings || !tutor.availability;
