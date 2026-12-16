@@ -1,3 +1,5 @@
+const { matchesImageSignature, validBcryptPassword } = require('./inputSafety');
+const { randomUUID } = require('node:crypto');
 const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcrypt');
