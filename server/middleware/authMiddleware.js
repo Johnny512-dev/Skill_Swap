@@ -26,7 +26,9 @@ const authenticate = asyncHandler(async (req, _res, next) => {
     throw new AppError('Authentication token is missing.', 401);
   }
 
-  const decoded = jwt.verify(token, getJwtSecret());
+  const decoded = jwt.verify(token, getJwtSecret(), { algorithms: ['HS256'] });
+  if (isRevoked(token)) throw new AppError('Session revoked. Please log in.', 401);
+  req.authToken = token; req.authExpiry = decoded.exp;
   const pool = await getPool();
   const result = await pool
     .request()
