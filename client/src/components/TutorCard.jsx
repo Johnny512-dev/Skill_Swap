@@ -82,6 +82,7 @@ export default function TutorCard({ tutor, onBookSession, currentUserId = null, 
         </div>
       </div>
 
+      {onToggleSaved && <button type="button" className="smart-chip mt-4 self-start" aria-pressed={saved} onClick={onToggleSaved}>{saved ? '★ Saved' : '☆ Save tutor'}</button>}
       <div className="mt-5 flex items-center gap-2.5 border-t border-[#E2E8F0] pt-4">
         <Link
           to={`/tutors/${tutor.tutorId}`}
