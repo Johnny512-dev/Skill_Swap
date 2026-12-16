@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
     const sync = e => { if (e.key === 'skillswap_token' || e.key === null) { setUser(null); setLoading(true); loadCurrentUser(); } };
     window.addEventListener('storage', sync);
     window.addEventListener('skillswap:unauthorized', handleUnauthorized);
-    return () => window.removeEventListener('skillswap:unauthorized', handleUnauthorized);
+    return () => { window.removeEventListener('storage', sync); window.removeEventListener('skillswap:unauthorized', handleUnauthorized); };
   }, [loadCurrentUser]);
 
   const login = useCallback(async ({ email, password, rememberMe = false }) => {
