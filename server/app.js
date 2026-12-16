@@ -78,6 +78,8 @@ app.use('/api/subjects', subjectRoutes);
 app.use('/api/tutors', tutorRoutes);
 app.use('/api/availability', availabilityRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/meetings', require('./routes/meetingRoutes'));
+app.use('/api/ai', require('./routes/aiRoutes'));
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/notifications', notificationRoutes);
