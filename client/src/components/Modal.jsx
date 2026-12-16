@@ -22,8 +22,8 @@ export default function Modal({ isOpen, onClose, title, subtitle = '', children,
       else if (!e.shiftKey && (document.activeElement === last || !dialog.current?.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, onClose]);
+    return () => { window.removeEventListener('keydown', handleKey); document.body.style.overflow = overflow; previous?.focus(); };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
