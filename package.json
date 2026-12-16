@@ -11,7 +11,8 @@
     "build": "npm --prefix client run build",
     "start": "npm --prefix server start",
     "db:setup": "node server/database/setupDb.js",
-    "test:api": "node server/tests/integration.test.js"
+    "test:api": "node server/tests/integration.test.js",
+    "test:unit": "node --test client/tests/*.test.js server/tests/meetingRooms.test.js server/tests/maintenance.test.js server/tests/inputSafety.test.js server/tests/aiStudy.test.js"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
