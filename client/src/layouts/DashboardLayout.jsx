@@ -68,6 +68,7 @@ export default function DashboardLayout() {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const current = groups.flatMap(([,items]) => items).find(([path]) => path && pathname === '/dashboard/' + path);
   const home = pathname.replace(/\/$/, '') === '/dashboard';
   useEffect(() => {
     drawer.current?.close();
