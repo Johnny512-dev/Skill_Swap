@@ -148,7 +148,7 @@ export default function DashboardLayout() {
           <div className="portal-title">
             {home ? (
               <>
-                <h1>Welcome back, {user?.fullName?.trim().split(/\s+/)[0]}!</h1>
+                <h1>Welcome back, {user?.fullName?.trim().split(/\s+/)[0] || 'student'}!</h1>
                 <p>
                   {new Date().toLocaleDateString('en-US', {
                     weekday: 'long',
