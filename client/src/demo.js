@@ -224,7 +224,9 @@ function respond(url, method, params, body) {
           .includes((params.search || '').toLowerCase())
     );
     result.sort((a, b) =>
-      params.sortBy === 'recently_added'
+      params.sortBy === 'smart_match'
+        ? ((b.availability.length ? 2 : 0) + (b.averageRating*b.reviewCount+17.5)/(b.reviewCount+5)) - ((a.availability.length ? 2 : 0) + (a.averageRating*a.reviewCount+17.5)/(a.reviewCount+5))
+        : params.sortBy === 'recently_added'
         ? b.tutorId - a.tutorId
         : params.sortBy === 'most_reviewed'
           ? b.reviewCount - a.reviewCount
