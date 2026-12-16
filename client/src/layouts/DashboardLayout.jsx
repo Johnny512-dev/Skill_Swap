@@ -38,6 +38,16 @@ const groups = [
     ]
   ],
   [
+    'Learning tools',
+    [
+      ['ai', 'AI study coach', Sparkles],
+      ['planner', 'Study planner', ListTodo],
+      ['flashcards', 'Flashcards', Layers],
+      ['resources', 'Study resources', Bookmark],
+      ['toolkit', 'Learning toolkit', BookOpen]
+    ]
+  ],
+  [
     'Teaching',
     [
       ['teaching', 'My subjects', BookOpen],
