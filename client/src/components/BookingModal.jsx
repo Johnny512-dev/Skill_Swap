@@ -54,6 +54,7 @@ export default function BookingModal({
     } else {
       setTutorDetails(tutor);
     }
+    return () => { active = false; };
   }, [isOpen, tutor]);
 
   const offerings = useMemo(() => tutorDetails?.offerings || [], [tutorDetails]);
