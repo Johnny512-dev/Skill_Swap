@@ -469,7 +469,7 @@ BEGIN
         IF @CurrentStatus <> N'Pending'
             THROW 50022, N'Only pending booking requests can be accepted.', 1;
 
-        IF @BookingDate < CAST(GETDATE() AS DATE)
+        IF @BookingDate < CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE) OR (@BookingDate = CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE) AND @StartTime <= CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS TIME(0)))
             THROW 50023, N'Cannot accept a booking whose date has already passed.', 1;
 
         IF NOT EXISTS (
