@@ -1,4 +1,4 @@
-import { WEEKDAYS } from './constants';
+import { WEEKDAYS } from './constants.js';
 
 export function getWeekdayName(dayIndex, short = false) {
   const found = WEEKDAYS.find((d) => d.value === Number(dayIndex));
