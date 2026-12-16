@@ -173,6 +173,8 @@ export default function DashboardLayout() {
               <Plus size={18} /> <span>Book a session</span>
             </Link>
           )}
+          <QuickNavigation groups={groups} />
+          <AppearanceControl />
           <NotificationBell />
           <Link to="/dashboard/profile" className="profile-link" aria-label="View your profile">
             <Avatar name={user?.fullName} src={user?.profileImage} size="md" />
