@@ -46,7 +46,7 @@ export default function MyBookingsPage() {
       setLearnerBookings(myRes.bookings || []);
       setTutorBookings(incomingRes.bookings || []);
     } catch (err) {
-      toast.error(getErrorMessage(err));
+      if (request === sequence.current) toast.error(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
