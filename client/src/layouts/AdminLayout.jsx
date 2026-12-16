@@ -141,7 +141,7 @@ export default function AdminLayout() {
           <div className="flex items-center gap-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5">
             <Avatar name={user?.fullName} src={user?.profileImage} size="xs" />
             <span className="hidden sm:block text-xs font-medium text-[#111827]">{user?.fullName}</span>
-          </div>
+          </div></div>
         </header>
 
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
