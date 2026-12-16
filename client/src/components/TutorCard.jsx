@@ -3,7 +3,7 @@ import { Award, Calendar, Clock, Star } from 'lucide-react';
 import Avatar from './Avatar';
 import { getWeekdayName } from '../utils/formatters';
 
-export default function TutorCard({ tutor, onBookSession, currentUserId = null }) {
+export default function TutorCard({ tutor, onBookSession, currentUserId = null, saved = false, onToggleSaved = null }) {
   const isSelf = currentUserId && Number(currentUserId) === Number(tutor.tutorId);
   const offerings = tutor.offerings || tutor.subjects || [];
   const availability = tutor.availability || [];
