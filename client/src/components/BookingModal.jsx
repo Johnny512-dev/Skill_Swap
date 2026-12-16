@@ -57,8 +57,8 @@ export default function BookingModal({
     return () => { active = false; };
   }, [isOpen, tutor]);
 
-  const offerings = useMemo(() => tutorDetails?.offerings || [], [tutorDetails]);
-  const availability = useMemo(() => tutorDetails?.availability || [], [tutorDetails]);
+  const offerings = useMemo(() => tutorDetails?.offerings || EMPTY, [tutorDetails]);
+  const availability = useMemo(() => tutorDetails?.availability || EMPTY, [tutorDetails]);
 
   const upcomingDates = useMemo(
     () => getUpcomingDatesForAvailability(availability, 21),
