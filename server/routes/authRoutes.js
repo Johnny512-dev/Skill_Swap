@@ -24,8 +24,8 @@ router.post(
       .isLength({ min: 2, max: 50 })
       .withMessage('Student registration number must be between 2 and 50 characters.'),
     body('password')
-      .isLength({ min: 6, max: 128 })
-      .withMessage('Password must be at least 6 characters long.'),
+      .custom(validBcryptPassword)
+      .withMessage('Password must contain at least 6 characters, no null bytes, and at most 72 UTF-8 bytes.'),
     body('confirmPassword')
       .notEmpty()
       .withMessage('Please confirm your password.')
