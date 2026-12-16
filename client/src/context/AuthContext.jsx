@@ -64,6 +64,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(() => {
+    const token = getStoredToken();
+    requestId.current++; setSessionError(false); setLoading(false);
+    if (token) authService.logout(token).catch(() => {});
     clearStoredToken();
     setUser(null);
   }, []);
