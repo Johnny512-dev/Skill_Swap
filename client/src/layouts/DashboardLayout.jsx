@@ -120,6 +120,7 @@ export default function DashboardLayout() {
   );
   return (
     <div className="portal">
+      <a className="skip-link" href="#workspace-main">Skip to content</a>
       <aside className="rail glass hidden lg:block">{sidebar}</aside>
       <dialog
         className="drawer"
