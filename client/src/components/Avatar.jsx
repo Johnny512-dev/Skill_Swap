@@ -13,7 +13,7 @@ export default function Avatar({ name, src, size = 'md', className = '' }) {
   const [failedSrc, setFailedSrc] = useState(null);
   const sizeClass = SIZE_MAP[size] || SIZE_MAP.md;
 
-  if (src && !imgError) {
+  if (src && failedSrc !== src) {
     return (
       <img
         src={src}
