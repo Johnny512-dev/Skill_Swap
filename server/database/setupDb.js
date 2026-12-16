@@ -56,7 +56,7 @@ async function main() {
     dbPool = await createPoolForDatabase(dbName);
     await runScript(dbPool, 'views.sql');
     await runScript(dbPool, 'procedures.sql');
-    await runScript(dbPool, 'seed.sql');
+    if (!process.argv.includes('--no-seed')) await runScript(dbPool, 'seed.sql');
 
     const summary = await dbPool.request().query('SELECT * FROM dbo.vw_DashboardStatistics');
     console.log('\n🎉 SkillSwapDB setup complete! Platform statistics:');
