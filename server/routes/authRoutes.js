@@ -56,6 +56,8 @@ router.post(
   authController.login
 );
 
+router.post('/logout', authenticate, (req,res) => { require('../services/sessionSecurity').revoke(req.authToken, req.authExpiry); res.json({success:true}); });
+
 router.get('/me', authenticate, authController.getMe);
 
 module.exports = router;
