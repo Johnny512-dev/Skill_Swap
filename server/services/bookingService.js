@@ -91,6 +91,7 @@ async function getMyBookings(learnerId, status = null) {
 
 async function getIncomingBookings(tutorId, status = null) {
   const pool = await getPool();
+  await expirePending(pool, tutorId);
   const request = pool.request().input('TutorID', sql.Int, tutorId);
 
   let query = `
