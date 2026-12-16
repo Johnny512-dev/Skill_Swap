@@ -33,6 +33,7 @@ export default function MyBookingsPage() {
   const [detailBooking, setDetailBooking] = useState(null);
   const [reviewBooking, setReviewBooking] = useState(null);
 
+  const sequence = useRef(0);
   const loadBookings = useCallback(async () => {
     setLoading(true);
     try {
