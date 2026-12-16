@@ -390,7 +390,7 @@ async function deleteOffering(tutorId, offeringId) {
         WHERE TutorID = @TutorID
           AND SubjectID = @SubjectID
           AND Status IN (N'Pending', N'Accepted')
-          AND BookingDate >= CAST(GETDATE() AS DATE)
+          AND BookingDate >= CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE)
       `);
 
     if (activeBookingRes.recordset[0].ActiveCount > 0) {
