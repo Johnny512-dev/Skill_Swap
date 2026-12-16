@@ -156,6 +156,7 @@ async function saveUploadedAvatar(userId, dataUrl) {
       WHERE UserID = @UserID
     `);
 
+  } catch (err) { await fs.promises.unlink(filepath).catch(() => {}); throw err; }
   return publicPath;
 }
 
