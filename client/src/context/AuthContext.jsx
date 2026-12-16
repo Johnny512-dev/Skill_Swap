@@ -7,6 +7,8 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [sessionError, setSessionError] = useState(false);
+  const requestId = useRef(0);
 
   const loadCurrentUser = useCallback(async () => {
     const token = getStoredToken();
