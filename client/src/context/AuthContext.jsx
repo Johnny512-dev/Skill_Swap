@@ -23,10 +23,12 @@ export function AuthProvider({ children }) {
 
     try {
       const res = await authService.getMe();
-      setUser(res.user);
-    } catch {
-      clearStoredToken();
-      setUser(null);
+      if (requestId.current === id && getStoredToken() === token) setUser(res.user);
+    } catch (error) {
+      if (requestId.current === id && getStoredToken() === token) {
+        if ([401,403].includes(error.response?.status)) { clearStoredToken(); setUser(null); }
+        else setSessionError(true);
+      }
     } finally {
       setLoading(false);
     }
