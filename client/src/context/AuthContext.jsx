@@ -11,6 +11,9 @@ export function AuthProvider({ children }) {
   const requestId = useRef(0);
 
   const loadCurrentUser = useCallback(async () => {
+    const id = ++requestId.current;
+    setSessionError(false);
+    setLoading(true);
     const token = getStoredToken();
     if (!token) {
       setUser(null);
