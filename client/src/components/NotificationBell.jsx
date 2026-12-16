@@ -11,6 +11,7 @@ export default function NotificationBell() {
   const sequence = useRef(0);
 
   const loadNotifications = async () => {
+    const request = ++sequence.current;
     try {
       const res = await dashboardService.getNotifications();
       setNotifications(res.notifications || []);
