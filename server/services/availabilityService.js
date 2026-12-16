@@ -249,7 +249,7 @@ async function deleteSlot(tutorId, availabilityId) {
         FROM dbo.Bookings b WITH (UPDLOCK, HOLDLOCK)
         WHERE b.TutorID = @TutorID
           AND b.Status = N'Accepted'
-          AND b.BookingDate >= CAST(GETDATE() AS DATE)
+          AND b.BookingDate >= CAST(DATEADD(minute, 300, SYSUTCDATETIME()) AS DATE)
           AND ((DATEPART(WEEKDAY, b.BookingDate) + @@DATEFIRST - 1) % 7) = @SlotDayOfWeek
           AND NOT EXISTS (
             SELECT 1
