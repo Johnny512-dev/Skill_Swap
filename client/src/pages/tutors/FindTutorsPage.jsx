@@ -45,6 +45,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
   }, []);
 
   const fetchTutors = useCallback(async () => {
+    const request = ++sequence.current;
     setLoading(true);
     try {
       const res = await tutorService.searchTutors({
