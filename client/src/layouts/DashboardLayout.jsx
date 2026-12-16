@@ -20,6 +20,7 @@ import {
   Plus, Sparkles
 } from 'lucide-react';
 import Logo from '../components/Logo';
+import QuickNavigation from '../components/QuickNavigation';
 import Avatar from '../components/Avatar';
 import NotificationBell from '../components/NotificationBell';
 import { useAuth } from '../context/AuthContext';
