@@ -38,7 +38,7 @@ export function AuthProvider({ children }) {
     loadCurrentUser();
 
     const handleUnauthorized = () => {
-      setUser(null);
+      requestId.current++; setLoading(false); setSessionError(false); setUser(null);
     };
 
     window.addEventListener('skillswap:unauthorized', handleUnauthorized);
