@@ -204,6 +204,7 @@ BEGIN
             COUNT(*) OVER() AS TotalCount,
             ROW_NUMBER() OVER (
                 ORDER BY
+                    CASE WHEN @SortBy = N'smart_match' THEN (CASE WHEN AvailabilityCount > 0 THEN 2.0 ELSE 0 END) + (AverageRating * ReviewCount + 3.5 * 5.0) / (ReviewCount + 5.0) END DESC,
                     CASE WHEN @SortBy = N'highest_rated' THEN AverageRating END DESC,
                     CASE WHEN @SortBy = N'highest_rated' THEN ReviewCount END DESC,
                     CASE WHEN @SortBy = N'most_reviewed' THEN ReviewCount END DESC,
