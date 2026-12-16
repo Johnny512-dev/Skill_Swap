@@ -44,7 +44,7 @@ app.use('/api', (_req,res,next)=>{res.set('Cache-Control','no-store');next();});
 app.use('/api', rateLimit({limit: 1200, windowMs: 60000}));
 app.use(['/api/auth/login','/api/auth/register'], rateLimit({limit: 30, windowMs: 60000}));
 app.use(express.json({ limit: '3mb' }));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true, limit: '100kb', parameterLimit: 100 }));
 app.use(morgan('dev'));
 
 // Serve uploaded profile images statically
