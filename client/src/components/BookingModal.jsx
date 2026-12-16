@@ -93,7 +93,7 @@ export default function BookingModal({
     if (!y || !m || !d) return [];
     const dow = new Date(y, m - 1, d).getDay();
     const daySlots = availability.filter((s) => Number(s.dayOfWeek) === dow);
-    return daySlots.flatMap((slot) => buildBookableIntervals(slot.startTime, slot.endTime, bookingDate));
+    return [...new Map(daySlots.flatMap(slot => buildBookableIntervals(slot.startTime, slot.endTime, bookingDate)).map(slot => [`${slot.startTime}-${slot.endTime}`, slot])).values()].sort((a,b) => a.startTime.localeCompare(b.startTime));
   }, [bookingDate, availability]);
 
   useEffect(() => {
