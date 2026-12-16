@@ -180,8 +180,8 @@ export default function DashboardLayout() {
             <Avatar name={user?.fullName} src={user?.profileImage} size="md" />
           </Link>
         </header>
-        <main>
-          <Outlet />
+        <main id="workspace-main" tabIndex={-1}>
+          <Outlet key={user?.userId} />
         </main>
       </div>
     </div>
