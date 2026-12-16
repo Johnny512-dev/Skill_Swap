@@ -103,7 +103,14 @@ export function getUpcomingDatesForAvailability(availabilitySlots = [], daysAhea
 /**
  * Splits a tutor availability window (e.g., 10:00 - 13:00) into selectable 1-hour session slots.
  */
-export function buildBookableIntervals(startTime, endTime, selectedDate = null) {
+export function localDateKey(d = new Date()) {
+  d = new Date(d.getTime()+300*60000);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+}
+
+export function buildBookableIntervals(startTime, endTime, selectedDate = null, now = new Date()) {
+  if (![startTime, endTime].every(t => typeof t === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(t))) return [];
+  if (selectedDate && selectedDate < localDateKey(now)) return [];
   const [sh, sm] = startTime.split(':').map(Number);
   const [eh, em] = endTime.split(':').map(Number);
   const startMins = sh * 60 + sm;
