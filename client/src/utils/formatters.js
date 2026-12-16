@@ -117,9 +117,10 @@ export function buildBookableIntervals(startTime, endTime, selectedDate = null, 
   const endMins = eh * 60 + em;
   const intervals = [];
 
-  const now = new Date();
-  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const currentMins = now.getHours() * 60 + now.getMinutes();
+  if (endMins <= startMins) return [];
+  const todayIso = localDateKey(now);
+  const clock = new Date(now.getTime()+300*60000);
+  const currentMins = clock.getUTCHours() * 60 + clock.getUTCMinutes();
 
   const toHHMM = (mins) =>
     `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
