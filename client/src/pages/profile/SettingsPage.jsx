@@ -21,8 +21,8 @@ export default function SettingsPage() {
 
   const handleChangePassword = async (e) => {
     e.preventDefault();
-    if (form.newPassword.length < 6) {
-      toast.error('New password must be at least 6 characters long.');
+    if (form.newPassword.length < 6 || new TextEncoder().encode(form.newPassword).length > 72 || form.newPassword.includes('\0')) {
+      toast.error('New password must be 6 or more characters and at most 72 UTF-8 bytes, without null bytes.');
       return;
     }
     if (form.newPassword !== form.confirmPassword) {
