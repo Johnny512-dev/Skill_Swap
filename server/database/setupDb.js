@@ -35,6 +35,13 @@ async function main() {
     console.log('Connecting to SQL Server master database...');
     masterPool = await createPoolForDatabase('master');
 
+    if (process.argv.includes('--upgrade')) {
+      dbPool = await createPoolForDatabase(process.env.DB_DATABASE || 'SkillSwapDB');
+      await runScript(dbPool, 'procedures.sql');
+      console.log('Stored procedures upgraded without resetting tables.');
+      return;
+    }
+    if (process.env.NODE_ENV === 'production' && !process.argv.includes('--no-seed')) throw new Error('Production setup requires --no-seed to avoid known demo passwords.');
     // Run schema.sql starting from master (it creates SkillSwapDB if missing and switches to it)
     await runScript(masterPool, 'schema.sql');
     await masterPool.close();
