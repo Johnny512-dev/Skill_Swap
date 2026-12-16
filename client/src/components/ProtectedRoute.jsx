@@ -16,6 +16,8 @@ export default function ProtectedRoute({ children, requiredRole = null }) {
     );
   }
 
+  if (!isAuthenticated && sessionError) return <main className="min-h-screen grid place-items-center p-6"><section className="card p-6 max-w-md space-y-3" role="alert"><h1 className="text-xl font-bold">Unable to verify your session</h1><p className="text-sm text-slate-600">Check your internet connection or server availability. Your saved session has not been cleared.</p><button className="btn-primary" onClick={refreshUser}>Retry connection</button><button className="btn-secondary ml-2" onClick={logout}>Sign out</button></section></main>;
+
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
