@@ -18,7 +18,7 @@ export default function Avatar({ name, src, size = 'md', className = '' }) {
       <img
         src={src}
         alt={name || 'Student avatar'}
-        onError={() => setImgError(true)}
+        onError={() => setFailedSrc(src)}
         className={`${sizeClass} shrink-0 rounded-full border border-[#E2E8F0] object-cover bg-slate-100 ${className}`}
       />
     );
