@@ -85,6 +85,18 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
 
+// Optional same-origin deployment of the built React application.
+if (process.env.SERVE_CLIENT === 'true') {
+  const dist = path.resolve(__dirname, '../client/dist');
+  const entry = path.join(dist, 'index.html');
+  if (!fs.existsSync(entry)) throw new Error('SERVE_CLIENT=true requires npm run build first.');
+  app.use(express.static(dist, {index: false}));
+  app.get('*', (req, res, next) => {
+    if (/^\/(api|uploads)(\/|$)/.test(req.path) || path.extname(req.path) || !req.accepts('html')) return next();
+    res.set('Cache-Control', 'no-cache');
+    res.sendFile(entry);
+  });
+}
 app.use(notFoundHandler);
 app.use(errorHandler);
 
