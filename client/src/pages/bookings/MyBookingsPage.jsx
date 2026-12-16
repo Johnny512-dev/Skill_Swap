@@ -444,6 +444,7 @@ export default function MyBookingsPage() {
               </div>
             </div>
 
+            <SessionActions booking={detailBooking} />
             {detailBooking.reviewId && (
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#64748B]">
