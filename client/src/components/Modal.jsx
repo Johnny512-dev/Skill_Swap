@@ -39,7 +39,7 @@ export default function Modal({ isOpen, onClose, title, subtitle = '', children,
       >
         <div className="sticky top-0 z-10 flex items-start justify-between border-b border-[#E2E8F0] bg-white px-6 py-4">
           <div>
-            <h2 className="text-lg font-semibold text-[#111827]">{title}</h2>
+            <h2 id={titleId} className="text-lg font-semibold text-[#111827]">{title}</h2>
             {subtitle && <p className="mt-0.5 text-sm text-[#64748B]">{subtitle}</p>}
           </div>
           <button
