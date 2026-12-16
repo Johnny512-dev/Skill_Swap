@@ -255,6 +255,8 @@ export default function FindTutorsPage({ insideDashboard = false }) {
               <TutorCard
                 key={tutor.tutorId}
                 tutor={tutor}
+                saved={saved.some(t => t.tutorId === tutor.tutorId)}
+                onToggleSaved={() => toggleSaved(tutor)}
                 currentUserId={user?.userId}
                 onBookSession={(t) => setSelectedTutor(t)}
               />
