@@ -6,7 +6,15 @@ const { handleValidation } = require('../middleware/validateMiddleware');
 
 const router = express.Router();
 
-router.get('/', tutorController.getTutors);
+router.get('/', [
+  query('search').optional().isString().trim().isLength({ max: 150 }),
+  query('subjectId').optional().isInt({ min: 1, max: 2147483647 }),
+  query('dayOfWeek').optional().isInt({ min: 0, max: 6 }),
+  query('minRating').optional().isFloat({ min: 0, max: 5 }),
+  query('sortBy').optional().isIn(['smart_match','highest_rated','most_reviewed','recently_added']),
+  query('page').optional().isInt({ min: 1, max: 100000 }),
+  query('pageSize').optional().isInt({ min: 1, max: 50 })
+], handleValidation, tutorController.getTutors);
 
 // Keep specific authenticated routes before /:id parameter route
 router.get('/my/offerings', authenticate, requireRole('Student'), tutorController.getMyOfferings);
