@@ -41,6 +41,8 @@ export function AuthProvider({ children }) {
       requestId.current++; setLoading(false); setSessionError(false); setUser(null);
     };
 
+    const sync = e => { if (e.key === 'skillswap_token' || e.key === null) { setUser(null); setLoading(true); loadCurrentUser(); } };
+    window.addEventListener('storage', sync);
     window.addEventListener('skillswap:unauthorized', handleUnauthorized);
     return () => window.removeEventListener('skillswap:unauthorized', handleUnauthorized);
   }, [loadCurrentUser]);
