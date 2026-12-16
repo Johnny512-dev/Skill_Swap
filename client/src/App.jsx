@@ -77,6 +77,13 @@ export default function App() {
             <Route path="tutors" element={<FindTutorsPage insideDashboard />} />
             <Route path="teaching" element={<MyTeachingPage />} />
             <Route path="bookings" element={<MyBookingsPage />} />
+            <Route path="toolkit" element={<WorkspacePage />} />
+            <Route path="ai" element={<AIStudyPage />} />
+            <Route path="resources" element={<ResourcesPage />} />
+            <Route path="flashcards" element={<FlashcardsPage />} />
+            <Route path="planner" element={<StudyPlannerPage />} />
+            <Route path="sessions" element={<SessionHubPage />} />
+            <Route path="meeting/:id" element={<MeetingPage />} />
             <Route path="availability" element={<AvailabilityPage />} />
             <Route path="reviews" element={<ReviewsPage />} />
             <Route path="profile" element={<ProfilePage />} />
