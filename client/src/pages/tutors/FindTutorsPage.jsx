@@ -80,7 +80,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
     if (subjectId) nextParams.subjectId = subjectId;
     if (dayOfWeek !== '') nextParams.dayOfWeek = dayOfWeek;
     if (minRating) nextParams.minRating = minRating;
-    if (sortBy !== 'highest_rated') nextParams.sortBy = sortBy;
+    if (sortBy !== 'smart_match') nextParams.sortBy = sortBy;
     if (page > 1) nextParams.page = String(page);
     setSearchParams(nextParams, { replace: true });
   }, [debouncedSearch, subjectId, dayOfWeek, minRating, sortBy, page, setSearchParams]);
