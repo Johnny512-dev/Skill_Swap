@@ -52,6 +52,8 @@ export default function MyBookingsPage() {
     }
   }, [statusFilter]);
 
+  const latestLoader = useRef(loadBookings);
+  latestLoader.current = loadBookings;
   useEffect(() => {
     loadBookings();
   }, [loadBookings]);
