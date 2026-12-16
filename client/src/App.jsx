@@ -45,9 +45,9 @@ export default function App() {
             duration: 3500,
             style: {
               borderRadius: '10px',
-              border: '1px solid #E2E8F0',
-              background: '#FFFFFF',
-              color: '#111827',
+              border: '1px solid var(--edge)',
+              background: 'var(--surface)',
+              color: 'var(--ink)',
               fontSize: '13px',
               fontWeight: 500
             }
