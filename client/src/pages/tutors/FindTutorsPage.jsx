@@ -233,6 +233,8 @@ export default function FindTutorsPage({ insideDashboard = false }) {
       {/* Results Grid */}
       {loading ? (
         <CardSkeleton count={6} />
+      ) : error ? (
+        <EmptyState title="Connection problem" description={error} action={<button className="btn-primary" onClick={fetchTutors}>Try again</button>} />
       ) : tutors.length === 0 ? (
         <EmptyState
           icon={Users}
