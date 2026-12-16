@@ -62,7 +62,7 @@ export default function MyBookingsPage() {
   useEffect(() => {
     const id = Number(params.get('booking'));
     if (loading || !id) return;
-    const booking = [...learnerBookings, ...tutorBookings].find(b => b.bookingId === id);
+    const booking = [...learnerBookings, ...tutorBookings].find(b => Number(b.bookingId) === id);
     if (booking) setDetailBooking({ ...booking, viewerRole: tutorBookings.includes(booking) ? 'Tutor' : 'Learner' });
     setParams({}, { replace: true });
   }, [loading, learnerBookings, tutorBookings, params, setParams]);
