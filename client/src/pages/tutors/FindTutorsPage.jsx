@@ -20,8 +20,8 @@ export default function FindTutorsPage({ insideDashboard = false }) {
   const [subjectId, setSubjectId] = useState(searchParams.get('subjectId') || '');
   const [dayOfWeek, setDayOfWeek] = useState(searchParams.get('dayOfWeek') || '');
   const [minRating, setMinRating] = useState(searchParams.get('minRating') || '');
-  const [sortBy, setSortBy] = useState(searchParams.get('sortBy') || 'highest_rated');
-  const [page, setPage] = useState(Number(searchParams.get('page')) || 1);
+  const [sortBy, setSortBy] = useState(searchParams.get('sortBy') || 'smart_match');
+  const [page, setPage] = useState(Math.max(1, Math.min(100000, Math.floor(Number(searchParams.get('page')) || 1))));
 
   const debouncedSearch = useDebounce(search, 300);
 
