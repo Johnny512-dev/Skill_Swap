@@ -42,6 +42,7 @@ export default function MyBookingsPage() {
         bookingService.getMyBookings(statusFilter),
         bookingService.getIncomingBookings(statusFilter)
       ]);
+      if (request !== sequence.current) return;
       setLearnerBookings(myRes.bookings || []);
       setTutorBookings(incomingRes.bookings || []);
     } catch (err) {
