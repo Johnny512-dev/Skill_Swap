@@ -277,6 +277,9 @@ export default function BookingModal({
               <MessageSquare className="h-4 w-4 text-[#4F46E5]" />
               What would you like help with?
             </label>
+            <div className="mb-2 flex flex-wrap gap-2" aria-label="Suggested session goals">
+              {['Explain core concepts', 'Practice exam questions', 'Review my assignment'].map(goal => <button type="button" key={goal} className="smart-chip" onClick={() => setMessage(prev => (prev ? prev + '\n' + goal : goal).slice(0, 1000))}>{goal}</button>)}
+            </div>
             <textarea
               rows={3}
               value={message}
