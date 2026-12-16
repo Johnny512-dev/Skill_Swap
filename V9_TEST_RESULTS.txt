@@ -1,0 +1,343 @@
+
+> skillswap@1.0.0 test:unit
+> node --test client/tests/*.test.js server/tests/meetingRooms.test.js server/tests/maintenance.test.js server/tests/inputSafety.test.js server/tests/aiStudy.test.js
+
+TAP version 13
+# Subtest: local plan allocates full time
+ok 1 - local plan allocates full time
+  ---
+  duration_ms: 1.185519
+  type: 'test'
+  ...
+# Subtest: card import deduplicates, validates, and sets review metadata
+ok 2 - card import deduplicates, validates, and sets review metadata
+  ---
+  duration_ms: 1.261288
+  type: 'test'
+  ...
+# Subtest: spaced repetition increases interval and caps mastery
+ok 3 - spaced repetition increases interval and caps mastery
+  ---
+  duration_ms: 0.928835
+  type: 'test'
+  ...
+# Subtest: again resets level and schedules short retry
+ok 4 - again resets level and schedules short retry
+  ---
+  duration_ms: 0.863116
+  type: 'test'
+  ...
+# Subtest: due queue excludes future and orders oldest first
+ok 5 - due queue excludes future and orders oldest first
+  ---
+  duration_ms: 1.446203
+  type: 'test'
+  ...
+# Subtest: storage rejects duplicates and malformed cards
+ok 6 - storage rejects duplicates and malformed cards
+  ---
+  duration_ms: 0.381524
+  type: 'test'
+  ...
+# Subtest: invalid grade rejected
+ok 7 - invalid grade rejected
+  ---
+  duration_ms: 0.55398
+  type: 'test'
+  ...
+# Subtest: month-to-date compares equal days where possible and clamps February
+ok 8 - month-to-date compares equal days where possible and clamps February
+  ---
+  duration_ms: 4.917811
+  type: 'test'
+  ...
+# Subtest: last month and rolling periods across New Year
+ok 9 - last month and rolling periods across New Year
+  ---
+  duration_ms: 1.159506
+  type: 'test'
+  ...
+# Subtest: both roles contribute time, only learner feedback counts towards tutor ratings
+ok 10 - both roles contribute time, only learner feedback counts towards tutor ratings
+  ---
+  duration_ms: 9.829265
+  type: 'test'
+  ...
+# Subtest: a review posted the next month counts by its own date
+ok 11 - a review posted the next month counts by its own date
+  ---
+  duration_ms: 0.393814
+  type: 'test'
+  ...
+# Subtest: empty history has no invented rating and zero hours
+ok 12 - empty history has no invented rating and zero hours
+  ---
+  duration_ms: 0.489214
+  type: 'test'
+  ...
+# Subtest: resource URL allows HTTP(S) only and rejects embedded credentials
+ok 13 - resource URL allows HTTP(S) only and rejects embedded credentials
+  ---
+  duration_ms: 1.714625
+  type: 'test'
+  ...
+# Subtest: resource storage filters unsafe and duplicate items
+ok 14 - resource storage filters unsafe and duplicate items
+  ---
+  duration_ms: 1.688283
+  type: 'test'
+  ...
+# Subtest: resource search matches all words case-insensitively
+ok 15 - resource search matches all words case-insensitively
+  ---
+  duration_ms: 0.630504
+  type: 'test'
+  ...
+# Subtest: local date key uses calendar date
+ok 16 - local date key uses calendar date
+  ---
+  duration_ms: 1.518078
+  type: 'test'
+  ...
+# Subtest: past days excluded
+ok 17 - past days excluded
+  ---
+  duration_ms: 1.507298
+  type: 'test'
+  ...
+# Subtest: past slots today excluded
+ok 18 - past slots today excluded
+  ---
+  duration_ms: 0.53754
+  type: 'test'
+  ...
+# Subtest: invalid intervals rejected
+ok 19 - invalid intervals rejected
+  ---
+  duration_ms: 0.169969
+  type: 'test'
+  ...
+# Subtest: short published windows supported
+ok 20 - short published windows supported
+  ---
+  duration_ms: 0.341776
+  type: 'test'
+  ...
+# Subtest: campus date crosses midnight independently of browser timezone
+ok 21 - campus date crosses midnight independently of browser timezone
+  ---
+  duration_ms: 0.136396
+  type: 'test'
+  ...
+# Subtest: upcoming sessions filter pending and expired, sort by start
+ok 22 - upcoming sessions filter pending and expired, sort by start
+  ---
+  duration_ms: 1.526128
+  type: 'test'
+  ...
+# Subtest: calendar export uses UTC appointment time and escapes user text
+ok 23 - calendar export uses UTC appointment time and escapes user text
+  ---
+  duration_ms: 0.835125
+  type: 'test'
+  ...
+# Subtest: urgent overdue task outranks distant high priority; completed last; input unchanged
+ok 24 - urgent overdue task outranks distant high priority; completed last; input unchanged
+  ---
+  duration_ms: 2.38893
+  type: 'test'
+  ...
+# Subtest: focus timer uses deadline not accumulated ticks
+ok 25 - focus timer uses deadline not accumulated ticks
+  ---
+  duration_ms: 0.351515
+  type: 'test'
+  ...
+# Subtest: corrupt storage does not crash planner
+ok 26 - corrupt storage does not crash planner
+  ---
+  duration_ms: 0.484987
+  type: 'test'
+  ...
+# Subtest: invalid dates, priorities and duplicate IDs are discarded
+ok 27 - invalid dates, priorities and duplicate IDs are discarded
+  ---
+  duration_ms: 0.924576
+  type: 'test'
+  ...
+# Subtest: backup round trip isolates accounts
+ok 28 - backup round trip isolates accounts
+  ---
+  duration_ms: 3.597817
+  type: 'test'
+  ...
+# Subtest: invalid backup rejected before writes
+ok 29 - invalid backup rejected before writes
+  ---
+  duration_ms: 0.598868
+  type: 'test'
+  ...
+# Subtest: restore rolls back earlier writes on failure
+ok 30 - restore rolls back earlier writes on failure
+  ---
+  duration_ms: 0.3137
+  type: 'test'
+  ...
+# Subtest: quiz choices are unique and contain answer
+ok 31 - quiz choices are unique and contain answer
+  ---
+  duration_ms: 0.725541
+  type: 'test'
+  ...
+# Subtest: quiz falls back to recall for insufficient distractors
+ok 32 - quiz falls back to recall for insufficient distractors
+  ---
+  duration_ms: 0.170501
+  type: 'test'
+  ...
+# Subtest: validates roles, size and mode
+ok 33 - validates roles, size and mode
+  ---
+  duration_ms: 3.115349
+  type: 'test'
+  ...
+# Subtest: flashcard validation rejects duplicates and malformed data
+ok 34 - flashcard validation rejects duplicates and malformed data
+  ---
+  duration_ms: 0.845733
+  type: 'test'
+  ...
+# Subtest: quiz validates answer indices and unique options
+ok 35 - quiz validates answer indices and unique options
+  ---
+  duration_ms: 0.387278
+  type: 'test'
+  ...
+# Subtest: quota limits concurrency, daily usage, and releases only once
+ok 36 - quota limits concurrency, daily usage, and releases only once
+  ---
+  duration_ms: 0.674241
+  type: 'test'
+  ...
+# Subtest: provider request keeps key server-side and disables response storage
+ok 37 - provider request keeps key server-side and disables response storage
+  ---
+  duration_ms: 2.356782
+  type: 'test'
+  ...
+# Subtest: provider errors do not leak credentials
+ok 38 - provider errors do not leak credentials
+  ---
+  duration_ms: 1.144727
+  type: 'test'
+  ...
+# Subtest: malformed provider response envelopes return controlled errors
+ok 39 - malformed provider response envelopes return controlled errors
+  ---
+  duration_ms: 0.820721
+  type: 'test'
+  ...
+# Subtest: valid text is retained when provider includes unrelated output
+ok 40 - valid text is retained when provider includes unrelated output
+  ---
+  duration_ms: 0.312842
+  type: 'test'
+  ...
+# Subtest: bcrypt byte limits include multibyte Unicode
+ok 41 - bcrypt byte limits include multibyte Unicode
+  ---
+  duration_ms: 0.937232
+  type: 'test'
+  ...
+# Subtest: avatar rejects mismatched and truncated signatures
+ok 42 - avatar rejects mismatched and truncated signatures
+  ---
+  duration_ms: 0.340765
+  type: 'test'
+  ...
+# Subtest: async middleware forwards synchronous errors
+ok 43 - async middleware forwards synchronous errors
+  ---
+  duration_ms: 0.71191
+  type: 'test'
+  ...
+# Subtest: whiteboard bounds and palette validated
+ok 44 - whiteboard bounds and palette validated
+  ---
+  duration_ms: 0.210953
+  type: 'test'
+  ...
+# Subtest: revocation is token-specific and expires
+ok 45 - revocation is token-specific and expires
+  ---
+  duration_ms: 2.119358
+  type: 'test'
+  ...
+# Subtest: rate limit is IP scoped and resets after window
+ok 46 - rate limit is IP scoped and resets after window
+  ---
+  duration_ms: 0.650528
+  type: 'test'
+  ...
+# Subtest: restart rotates epoch exactly once and preserves participants
+ok 47 - restart rotates epoch exactly once and preserves participants
+  ---
+  duration_ms: 1.51246
+  type: 'test'
+  ...
+# Subtest: room waits for a second participant, then exchanges signals without echo
+ok 48 - room waits for a second participant, then exchanges signals without echo
+  ---
+  duration_ms: 3.561765
+  type: 'test'
+  ...
+# Subtest: wrong token cannot poll or send; old epoch cannot signal
+ok 49 - wrong token cannot poll or send; old epoch cannot signal
+  ---
+  duration_ms: 0.917758
+  type: 'test'
+  ...
+# Subtest: leaving resets room and clears messages
+ok 50 - leaving resets room and clears messages
+  ---
+  duration_ms: 0.267961
+  type: 'test'
+  ...
+# Subtest: replacement tab invalidates old token
+ok 51 - replacement tab invalidates old token
+  ---
+  duration_ms: 0.172167
+  type: 'test'
+  ...
+# Subtest: acknowledged messages are reclaimed and sequence stays monotonic
+ok 52 - acknowledged messages are reclaimed and sequence stays monotonic
+  ---
+  duration_ms: 5.469664
+  type: 'test'
+  ...
+# Subtest: third participant and impossible current cursor rejected
+ok 53 - third participant and impossible current cursor rejected
+  ---
+  duration_ms: 0.225312
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 398.841272
+Frontend syntax: 71 files; 0 errors []
+Backend JS syntax passed
+
+> skillswap@1.0.0 build
+> npm --prefix client run build
+
+
+> skillswap-client@1.0.0 build
+> vite build
+
+sh: 1: vite: not found
