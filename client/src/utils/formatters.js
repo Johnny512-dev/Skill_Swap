@@ -89,7 +89,7 @@ export function getUpcomingDatesForAvailability(availabilitySlots = [], daysAhea
         date: iso,
         dayOfWeek: dow,
         label: d.toLocaleDateString('en-US', {
-          weekday: 'short',
+          timeZone: 'UTC', weekday: 'short',
           month: 'short',
           day: 'numeric'
         }),
