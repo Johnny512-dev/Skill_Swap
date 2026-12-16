@@ -21,6 +21,7 @@ const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
 
+
 // Ensure uploads directory exists for optional user avatars
 const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
