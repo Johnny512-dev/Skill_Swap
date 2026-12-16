@@ -31,8 +31,7 @@ export default function Modal({ isOpen, onClose, title, subtitle = '', children,
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
       onClick={onClose}
-      role="dialog"
-      aria-modal="true"
+
     >
       <div
         className={`w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-elevated`}
