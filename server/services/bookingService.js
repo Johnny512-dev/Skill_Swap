@@ -233,6 +233,8 @@ async function cancelBooking(bookingId, actorUserId) {
       throw new AppError(`Cannot cancel a booking with status "${booking.Status}".`, 400);
     }
 
+    if (booking.Status === 'Accepted' && Date.parse(`${booking.BookingDate}T${booking.EndTime}:00+05:00`) <= Date.now()) throw new AppError('Past accepted sessions cannot be cancelled.', 400);
+
     // Tutor can cancel an Accepted booking; Pending requests are accepted/rejected by tutors and cancelled by learners
     if (isTutor && booking.Status === 'Pending') {
       throw new AppError('Pending incoming requests should be declined using Reject.', 400);
