@@ -106,7 +106,7 @@ export default function DashboardLayout() {
           </div>
         ))}
       </nav>
-      <div className="rail-art" aria-hidden="true" />
+      <div className="rail-account"><Avatar name={user?.fullName} src={user?.profileImage} size="sm"/><div className="min-w-0"><strong className="block truncate">{user?.fullName}</strong><small>Student workspace</small></div></div>
       <button
         className="rail-item signout"
         onClick={() => {
