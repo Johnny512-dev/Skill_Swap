@@ -29,7 +29,7 @@ function ViewAll({ to, label }) {
 
 function Schedule({ activity }) {
   const now = new Date();
-  const sessions = activity.upcoming.filter((b) => new Date(b.bookingDate + 'T' + b.endTime) > now);
+  const sessions = activity.upcoming.filter((b) => new Date(b.bookingDate + 'T' + b.endTime.slice(0,5) + ':00+05:00') > now);
   const requests = activity.upcoming.filter(
     (b) => b.role === 'Teaching' && b.status === 'Pending'
   ).length;
