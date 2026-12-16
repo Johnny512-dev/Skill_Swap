@@ -50,7 +50,7 @@ export default function NotificationBell() {
       setNotifications((prev) =>
         prev.map((n) => (n.notificationId === id ? { ...n, isRead: true } : n))
       );
-      setUnreadCount((c) => Math.max(0, c - 1));
+      await loadNotifications();
     } catch {
       // ignore
     }
