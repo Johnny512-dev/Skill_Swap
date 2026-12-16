@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { isRevoked } = require('../services/sessionSecurity');
 const { getPool, sql } = require('../config/db');
 const { AppError, asyncHandler } = require('./errorMiddleware');
 
