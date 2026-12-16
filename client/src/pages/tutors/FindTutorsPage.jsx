@@ -130,6 +130,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
             <input
               type="text"
               value={search}
+              maxLength={150}
               onChange={(e) => {
                 setSearch(e.target.value);
                 setPage(1);
