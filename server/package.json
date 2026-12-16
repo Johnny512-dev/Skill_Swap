@@ -19,7 +19,6 @@
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
     "msnodesqlv8": "^4.4.0",
-    "mssql": "^11.0.1",
-    "skillswap": "file:.."
+    "mssql": "^11.0.1"
   }
 }
