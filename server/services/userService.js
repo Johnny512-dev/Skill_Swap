@@ -129,6 +129,7 @@ async function saveUploadedAvatar(userId, dataUrl) {
 
   const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
   const buffer = Buffer.from(match[2], 'base64');
+  if (!matchesImageSignature(buffer, ext)) throw new AppError('Image contents do not match the declared image type.', 400);
   const maxBytes = 1.5 * 1024 * 1024; // 1.5 MB limit
   if (buffer.length > maxBytes) {
     throw new AppError('Image size must be 1.5 MB or smaller.', 400);
