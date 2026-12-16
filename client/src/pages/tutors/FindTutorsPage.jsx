@@ -207,6 +207,7 @@ export default function FindTutorsPage({ insideDashboard = false }) {
                 className="input-field pl-8"
                 aria-label="Sort tutors"
               >
+                <option value="smart_match">Smart match</option>
                 <option value="highest_rated">Highest Rated</option>
                 <option value="most_reviewed">Most Reviewed</option>
                 <option value="recently_added">Recently Added</option>
